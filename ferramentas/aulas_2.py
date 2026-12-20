@@ -130,7 +130,7 @@ dict(
  objetivos=["Escolher o caminho certo a partir do diagnóstico.",
             "Apresentar a proposta em sete passos e confirmar a compreensão.",
             "Conferir o checklist antes de fechar."],
- fonte=[("Formação comercial Grupo Capital", "originais/formacao-grupo-capital.pdf"),
+ fonte=[("Formação comercial Grupo Capital DF", "originais/formacao-grupo-capital.pdf"),
         ("Plano operacional do consultor (seções 07 e 12)", "originais/plano-operacional.pdf")],
  html="""
 <section class="bloco"><h2>Do diagnóstico ao caminho</h2>

@@ -205,8 +205,8 @@ def _abertura(n, titulo, primeira):
 
 def _encerramento(n, total):
     if n == total:
-        return "Você chegou ao fim da trilha. Parabéns pela dedicação! Marque concluí esta aula e combine com o seu gestor a correção da avaliação. Conte comigo."
-    return f"Fim da aula {_n2w(n)}. Quando terminar de estudar, marque concluí esta aula, lá no fim da página. Te espero na próxima!"
+        return "Você chegou ao fim da trilha. Parabéns pela dedicação! Marque concluí esta aula e combine com o seu gestor a correção da avaliação. Aqui é a Sarah, do Grupo Capital dê efe. Conte comigo."
+    return f"Fim da aula {_n2w(n)}. Quando terminar de estudar, marque concluí esta aula, lá no fim da página. Aqui é a Sarah, do Grupo Capital dê efe. Te espero na próxima!"
 
 
 def gravar(repo, ids=None):

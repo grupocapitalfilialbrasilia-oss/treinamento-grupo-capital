@@ -84,7 +84,7 @@ dict(
  objetivos=["Explicar o consórcio em uma frase, sem jargão.",
             "Saber o que compõe a parcela e o que muda depois da contemplação.",
             "Conhecer os pilares da Lei 11.795 e da Resolução BCB 285 (com a 362)."],
- fonte=[("Formação comercial Grupo Capital (guia do treinador)", "originais/formacao-grupo-capital.pdf")],
+ fonte=[("Formação comercial Grupo Capital DF (guia do treinador)", "originais/formacao-grupo-capital.pdf")],
  html="""
 <section class="bloco"><h2>Consórcio é autofinanciamento coletivo</h2>
 <div class="grade">
@@ -173,7 +173,7 @@ dict(
  objetivos=["Calcular a parcela teórica de qualquer carta.",
             "Mostrar o efeito do lance embutido no crédito.",
             "Descobrir quanto crédito o recurso do cliente permite."],
- fonte=[("Formação comercial Grupo Capital (guia do treinador)", "originais/formacao-grupo-capital.pdf")],
+ fonte=[("Formação comercial Grupo Capital DF (guia do treinador)", "originais/formacao-grupo-capital.pdf")],
  html="""
 <section class="bloco"><h2>1. Parcela teórica</h2>
 <p>Hipóteses do exemplo: crédito de R$ 200.000, taxa de administração de 20%, fundo de reserva de 2% e prazo de 200 meses.</p>
