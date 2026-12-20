@@ -1,5 +1,7 @@
 """Gera a trilha de treinamento (index.html e aulas/*.html) no repositório."""
 import html, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from narracao import marcar_segmentos
 sys.path.insert(0, os.path.dirname(__file__))
 from aulas_1 import AULAS_1
 from aulas_2 import AULAS_2
@@ -10,7 +12,7 @@ ETAPAS = {
     1: ("Boas-vindas", "Semana 1", "Quem somos, cultura, produtos e o seu plano."),
     2: ("Fundamentos do consórcio", "Semana 1", "Como o consórcio funciona e as regras de cada administradora."),
     3: ("Cálculos na calculadora", "Semana 2", "Parcela, lance, custo da carta e alavancagem, na calculadora comum e na HP 12C."),
-    4: ("Método comercial", "Semana 3", "A conversa consultiva, a escolha do caminho e as objeções."),
+    4: ("Método comercial", "Semana 3", "A conversa consultiva, as perguntas do Método QR, a escolha do caminho e as objeções."),
     5: ("Atendimento na prática", "Semana 4", "Rotina, Kuota, cadências, scripts e avaliação final."),
 }
 e = html.escape
@@ -48,10 +50,11 @@ def pagina_aula(i, a):
 <header class="topo"><div class="in"><a href="../index.html">← Trilha de treinamento</a><span>Aula {n} de {len(AULAS)}</span></div></header>
 <main>
 <div class="player" data-nao-ler>
-<button id="ouvir" class="principal">🔊 Ouvir esta aula</button>
+<button id="ouvir" class="principal">▶ Ouvir com a Sarah</button>
 <button id="parar">⏹ Parar</button>
-<select id="velocidade" aria-label="Velocidade"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select>
-<span class="estado" id="estado">Clique para ouvir a aula enquanto lê. Dois cliques num trecho pulam a leitura para ele.</span>
+<select id="velocidade" aria-label="Velocidade"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select>
+<span class="estado" id="estado">A Sarah lê a aula com você e marca o trecho na tela. Dois cliques num trecho pulam o áudio para ele.</span>
+<audio id="sarah" preload="none" src="../audio/sarah/{a['id']}.mp3"></audio>
 {audios}
 </div>
 <article id="conteudo">
@@ -111,7 +114,7 @@ def pagina_indice():
 <body>
 <header class="hero"><div class="in">
 <h1>Trilha de treinamento do corretor</h1>
-<p>Grupo Capital DF · da integração ao atendimento de excelência, em 5 etapas e 4 semanas. Toda aula tem o botão 🔊 para ouvir enquanto lê.</p>
+<p>Grupo Capital DF · da integração ao atendimento de excelência, em 5 etapas e 4 semanas. Em toda aula, a Sarah lê o conteúdo com você enquanto o trecho fica marcado na tela.</p>
 </div></header>
 <main>
 <section class="prog" aria-live="polite">
@@ -158,7 +161,7 @@ else { btn.style.display = 'none'; }
 os.makedirs(os.path.join(REPO, "aulas"), exist_ok=True)
 for i, a in enumerate(AULAS):
     with open(os.path.join(REPO, "aulas", a["slug"] + ".html"), "w", encoding="utf-8") as f:
-        f.write(pagina_aula(i, a))
+        f.write(marcar_segmentos(pagina_aula(i, a)))
 with open(os.path.join(REPO, "index.html"), "w", encoding="utf-8") as f:
     f.write(pagina_indice())
 print(len(AULAS), "aulas geradas")

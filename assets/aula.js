@@ -1,4 +1,4 @@
-// Leitura em voz alta (voz do navegador, português) e marcação de aula concluída.
+// Áudio da aula com a Sarah (gravado), destaque do trecho lido e marcação de aula concluída.
 (function () {
   var CHAVE = 'gc-treinamentos-feitos';
   function lerFeitos() { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } }
@@ -16,104 +16,97 @@
     });
   }
 
-  // Ouvir
-  var synth = window.speechSynthesis;
+  // Ouvir com a Sarah
+  var audio = document.getElementById('sarah');
   var btn = document.getElementById('ouvir');
   var btnParar = document.getElementById('parar');
   var selVel = document.getElementById('velocidade');
   var estado = document.getElementById('estado');
-  if (!btn) return;
-  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
-    btn.disabled = true;
-    estado.textContent = 'Este navegador não lê em voz alta. Use o Chrome ou o Edge.';
-    return;
-  }
+  if (!audio || !btn) return;
 
-  var voz = null;
-  function escolherVoz() {
-    var vozes = synth.getVoices().filter(function (v) { return /^pt(-|_)?BR/i.test(v.lang) || /portugu.s.*brasil/i.test(v.name); });
-    if (!vozes.length) vozes = synth.getVoices().filter(function (v) { return /^pt/i.test(v.lang); });
-    var pref = [/natural|online/i, /francisca|thalita|antonio/i, /google/i, /maria|daniel/i];
-    for (var i = 0; i < pref.length && !voz; i++) {
-      for (var j = 0; j < vozes.length; j++) { if (pref[i].test(vozes[j].name)) { voz = vozes[j]; break; } }
-    }
-    if (!voz && vozes.length) voz = vozes[0];
-  }
-  escolherVoz();
-  if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () { voz = null; escolherVoz(); };
+  var trechos = [];   // [[seg, inicio em segundos], ...]
+  var atual = -1;
+  var MSG = 'A Sarah lê a aula com você e marca o trecho na tela. Dois cliques num trecho pulam o áudio para ele.';
 
-  var trechos = [];
-  var atual = 0;
-  var tocando = false;
-  var pausado = false;
+  fetch(audio.getAttribute('src').replace(/\.mp3$/, '.json'))
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d && d.trechos) trechos = d.trechos; })
+    .catch(function () {});
 
-  function montarTrechos() {
-    var alvo = document.getElementById('conteudo');
-    var els = alvo.querySelectorAll('h1, h2, h3, p, li, td, .fala, .calc .titulo, summary');
-    trechos = [];
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      if (el.closest('.player') || el.closest('[data-nao-ler]')) continue;
-      if (el.tagName === 'P' && el.closest('li, td')) continue;
-      var txt = (el.innerText || '').replace(/\s+/g, ' ').trim();
-      if (!txt) continue;
-      // leitura mais natural de símbolos usados nas contas
-      txt = txt.replace(/×/g, ' vezes ').replace(/÷/g, ' dividido por ').replace(/−/g, ' menos ')
-               .replace(/→/g, ', ').replace(/a\.m\./g, 'ao mês').replace(/a\.a\./g, 'ao ano')
-               .replace(/\bR\$\s?/g, 'R$ ').replace(/\bD\+(\d+)/g, 'D mais $1');
-      trechos.push({ el: el, txt: txt });
-    }
-  }
-
+  function el(seg) { return document.querySelector('#conteudo [data-seg="' + seg + '"]'); }
   function limparDestaque() {
     var l = document.querySelectorAll('.lendo');
     for (var i = 0; i < l.length; i++) l[i].classList.remove('lendo');
   }
-
-  function falar() {
-    if (atual >= trechos.length) { parar(); estado.textContent = 'Fim da aula. Marque “Concluí esta aula” lá embaixo.'; return; }
-    var t = trechos[atual];
+  function destacar(i) {
+    if (i === atual) return;
+    atual = i;
     limparDestaque();
-    t.el.classList.add('lendo');
-    var r = t.el.getBoundingClientRect();
-    if (r.top < 90 || r.bottom > window.innerHeight - 40) t.el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    var u = new SpeechSynthesisUtterance(t.txt);
-    u.lang = 'pt-BR';
-    if (voz) u.voice = voz;
-    u.rate = parseFloat(selVel.value) || 1;
-    u.onend = function () { if (tocando && !pausado) { atual++; falar(); } };
-    u.onerror = function (e) { if (e.error !== 'interrupted' && e.error !== 'canceled' && tocando) { atual++; falar(); } };
-    estado.textContent = 'Lendo ' + (atual + 1) + ' de ' + trechos.length + (voz ? ' · voz: ' + voz.name.replace(/Microsoft |Online \(Natural\) - /g, '') : '');
-    synth.speak(u);
+    if (i < 0) return;
+    var e = el(trechos[i][0]);
+    if (!e) return;
+    e.classList.add('lendo');
+    var r = e.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > window.innerHeight - 40) e.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-
-  function iniciar() {
-    montarTrechos();
-    // começa do trecho visível no topo da tela, se o leitor já rolou a página
-    atual = 0;
-    for (var i = 0; i < trechos.length; i++) { if (trechos[i].el.getBoundingClientRect().bottom > 100) { atual = i; break; } }
-    tocando = true; pausado = false;
-    btn.textContent = '⏸ Pausar';
-    synth.cancel();
-    falar();
+  function indicePorTempo(t) {
+    var i = -1;
+    for (var k = 0; k < trechos.length; k++) { if (trechos[k][1] <= t + 0.05) i = k; else break; }
+    return i;
   }
-  function pausar() { pausado = true; synth.cancel(); btn.textContent = '▶ Continuar'; estado.textContent = 'Pausado no trecho ' + (atual + 1) + ' de ' + trechos.length + '.'; }
-  function continuar() { pausado = false; btn.textContent = '⏸ Pausar'; falar(); }
-  function parar() { tocando = false; pausado = false; synth.cancel(); limparDestaque(); btn.textContent = '🔊 Ouvir esta aula'; estado.textContent = 'Clique para ouvir a aula enquanto lê.'; }
+  function mmss(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
 
-  btn.addEventListener('click', function () {
-    if (!tocando) iniciar(); else if (pausado) continuar(); else pausar();
+  audio.addEventListener('timeupdate', function () {
+    destacar(indicePorTempo(audio.currentTime));
+    if (!audio.paused) estado.textContent = 'Sarah lendo · ' + mmss(audio.currentTime) + (audio.duration ? ' de ' + mmss(audio.duration) : '');
   });
-  btnParar.addEventListener('click', parar);
-  selVel.addEventListener('change', function () { if (tocando && !pausado) { synth.cancel(); falar(); } });
-  // clicar num parágrafo durante a leitura pula para ele
-  document.getElementById('conteudo').addEventListener('dblclick', function (e) {
-    if (!tocando) return;
+  audio.addEventListener('play', function () { btn.textContent = '⏸ Pausar'; });
+  audio.addEventListener('pause', function () {
+    if (audio.ended) return;
+    btn.textContent = '▶ Continuar';
+    estado.textContent = 'Pausado em ' + mmss(audio.currentTime) + '.';
+  });
+  audio.addEventListener('waiting', function () { estado.textContent = 'Carregando o áudio…'; });
+  audio.addEventListener('ended', function () {
+    btn.textContent = '▶ Ouvir de novo';
+    limparDestaque(); atual = -1;
+    estado.textContent = 'Fim da aula. Marque “Concluí esta aula” lá embaixo.';
+  });
+  audio.addEventListener('error', function () {
+    btn.disabled = true;
+    estado.textContent = 'O áudio desta aula ainda não está disponível.';
+  });
+
+  function tocar() {
+    audio.playbackRate = parseFloat(selVel.value) || 1;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { estado.textContent = 'Não foi possível tocar o áudio. Tente de novo.'; });
+  }
+  btn.addEventListener('click', function () {
+    if (audio.paused) {
+      // primeira vez: começa no trecho visível, se o leitor já rolou a página
+      if (audio.currentTime === 0 && trechos.length && window.scrollY > 200) {
+        for (var i = 0; i < trechos.length; i++) {
+          var e = el(trechos[i][0]);
+          if (e && e.getBoundingClientRect().bottom > 100) { audio.currentTime = trechos[i][1]; break; }
+        }
+      }
+      tocar();
+    } else audio.pause();
+  });
+  btnParar.addEventListener('click', function () {
+    audio.pause(); audio.currentTime = 0;
+    limparDestaque(); atual = -1;
+    btn.textContent = '▶ Ouvir com a Sarah';
+    estado.textContent = MSG;
+  });
+  selVel.addEventListener('change', function () { audio.playbackRate = parseFloat(selVel.value) || 1; });
+  document.getElementById('conteudo').addEventListener('dblclick', function (ev) {
+    var alvo = ev.target.closest('[data-seg]');
+    if (!alvo) return;
+    var seg = parseInt(alvo.getAttribute('data-seg'), 10);
     for (var i = 0; i < trechos.length; i++) {
-      if (trechos[i].el === e.target || trechos[i].el.contains(e.target)) { atual = i; pausado = false; btn.textContent = '⏸ Pausar'; synth.cancel(); falar(); break; }
+      if (trechos[i][0] === seg) { audio.currentTime = trechos[i][1]; tocar(); break; }
     }
   });
-  window.addEventListener('beforeunload', function () { synth.cancel(); });
-  // Chrome para leituras longas em segundo plano; isso mantém a fala ativa
-  setInterval(function () { if (tocando && !pausado && synth.speaking) { synth.pause(); synth.resume(); } }, 10000);
 })();

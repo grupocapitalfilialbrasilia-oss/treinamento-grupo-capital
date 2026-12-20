@@ -22,7 +22,7 @@ dict(
 <tr><td>P</td><td>Provocar</td><td>Faça uma pergunta que gere reflexão.</td></tr>
 <tr><td>I</td><td>Investigar</td><td>Entenda objetivo, prazo e orçamento (diagnóstico SPIN, abaixo).</td></tr>
 <tr><td>T</td><td>Transformar</td><td>Amplie a percepção com informação, sem prometer.</td></tr>
-<tr><td>A</td><td>Apresentar</td><td>Compare estratégias adequadas (aula 10).</td></tr>
+<tr><td>A</td><td>Apresentar</td><td>Compare estratégias adequadas (aula 11).</td></tr>
 <tr><td>L</td><td>Levar à ação</td><td>Convide, combine data e canal, registre no Kuota. Sem interesse, encerre sem insistir.</td></tr></table></section>
 
 <section class="bloco"><h2>Os primeiros 30 segundos</h2>
@@ -55,7 +55,76 @@ dict(
 """),
 
 dict(
- id="tres-caminhos", etapa=4, slug="10-tres-caminhos-e-a-proposta", titulo="Três caminhos e a apresentação da proposta",
+ id="metodo-qr", etapa=4, slug="10-metodo-qr", titulo="Método QR: perguntas que vendem e disciplina de contato",
+ resumo="Como transformar o pedido do cliente na dor real, levar à decisão com perguntas e conduzir cada contato com horário afirmado e próximo passo.",
+ tempo="20 min + role-play",
+ objetivos=["Separar o pedido do cliente (a carta) da dor que está por trás dele.",
+            "Usar implicação e visão de futuro para o cliente pedir para avançar.",
+            "Aplicar as regras de contato do QR em toda ligação e mensagem."],
+ html="""
+<section class="bloco"><h2>Onde o QR entra no que você já aprendeu</h2>
+<p>Na aula anterior você aprendeu a conduzir a conversa pelo CAPITAL e a diagnosticar com o SPIN. O Método QR não troca nada disso. Ele acrescenta duas coisas: a profundidade das perguntas, para chegar ao motivo real do cliente, e a disciplina de contato, para que nenhuma conversa termine solta.</p>
+<p>A ideia central do QR é simples: <b>vender é a arte de perguntar</b>. O cliente não procura um consórcio. Ele procura sair do aluguel, fugir do juro do banco ou multiplicar patrimônio. O consórcio é o remédio, e as perguntas descobrem a dor.</p>
+<table><tr><th>SPIN (aula 9)</th><th>O que o QR acrescenta</th></tr>
+<tr><td>Situação</td><td>Rápido e objetivo: leia o Kuota antes de ligar e pergunte só o que falta.</td></tr>
+<tr><td>Problema</td><td>Vá do pedido à dor: o que o cliente perde hoje por não ter o crédito.</td></tr>
+<tr><td>Implicação</td><td>Mostre em números o custo de não fazer nada.</td></tr>
+<tr><td>Necessidade</td><td>Leve o cliente a se imaginar com o crédito na mão e a pedir o próximo passo.</td></tr></table></section>
+
+<section class="bloco"><h2>Pedido não é dor</h2>
+<p>Quem pede uma carta de crédito não quer a carta. Quer parar de pagar aluguel, não pagar juro ao banco, ter segurança para a família. A pergunta de dor deixa isso claro, e nessa hora você ainda não oferece a carta.</p>
+<p class="fala">“O que te fez procurar um crédito agora, e não no ano passado?”</p>
+<p class="fala">“O que mais te incomoda em pagar aluguel hoje?”</p>
+<p class="fala">“Depender da aprovação do banco já te atrapalhou alguma vez?”</p>
+<p class="fala">“Ter o dinheiro parado na poupança te deixa tranquilo ou te incomoda?”</p>
+<div class="caixa"><h3>Exemplo</h3><p>O cliente pede uma carta de R$ 300 mil. Você pergunta por quê. Ele conta que paga R$ 2.500 de aluguel e que o filho vai nascer. O pedido é “quero um imóvel”. A dor é “não tenho um lugar que seja nosso para criar meu filho”. É sobre a dor que a estratégia vai ser apresentada.</p></div></section>
+
+<section class="bloco"><h2>Implicação: o custo de não agir, em números</h2>
+<p>Implicação cria senso de urgência sem pressionar. Use a calculadora na frente do cliente, com os números que ele mesmo deu.</p>
+<div class="calc"><div class="titulo">Aluguel de R$ 2.500 por mais 3 anos</div><ol><li>2.500 × 36 meses = <span class="res">R$ 90.000</span> pagos sem ficar com nada</li></ol></div>
+<p class="fala">“Se continuar no aluguel por mais três anos, você terá pago noventa mil reais e não terá nada seu. Faz sentido para você?”</p>
+<p class="fala">“No financiamento você paga juro ao banco todo mês. Quanto desse dinheiro poderia ficar com você?”</p>
+<p class="fala">“Sem estudo do grupo, a contemplação fica por conta do sorteio. Isso combina com o seu prazo?”</p>
+<p>É aqui que entra o estudo do grupo e do lance (aula 4): o cliente enxerga por que a estratégia importa.</p></section>
+
+<section class="bloco"><h2>Visão de futuro: o cliente pede para avançar</h2>
+<p>Agora o cliente sai da dor e vai para o benefício. Retome as palavras dele e use verbos como imagine, pense, visualize. Você conduz, mas é o cliente que pede para seguir.</p>
+<p class="fala">“Imagine que você já foi contemplado e está escolhendo o imóvel. O que muda na rotina da sua família?”</p>
+<p class="fala">“Com a parcela do consórcio no lugar do aluguel, o que você faria com a diferença?”</p>
+<p class="fala">“Faz sentido a gente seguir para o estudo do grupo e a contratação da cota?”</p>
+<p>Ao falar de prazo, siga a regra da casa: <b>“Com base no estudo do histórico do grupo, a projeção é de contemplação a partir do [X]º mês. É uma estimativa, e o plano foi montado para isso.”</b></p>
+<h3>A nota de zero a dez, com duas perguntas a mais</h3>
+<p>Na apresentação (aula 11) você vai perguntar “De zero a dez, quanto essa estratégia atende ao seu objetivo?”. O QR completa com duas perguntas, e a resposta da última é a objeção real:</p>
+<ol><li>“Por que essa nota, e não uma abaixo?” (o cliente diz o que gostou)</li>
+<li>“O que precisaria acontecer para subir dois pontos?” (o cliente diz o que trava)</li></ol></section>
+
+<section class="bloco"><h2>As regras de contato do QR</h2>
+<table><tr><th>Regra</th><th>Por quê</th></tr>
+<tr><td>Ligue antes do WhatsApp. A mensagem entra depois de uma ligação não atendida.</td><td>Quem escreve primeiro entrega o controle da conversa.</td></tr>
+<tr><td>Nada de áudio no primeiro contato.</td><td>Áudio pede uma intimidade que ainda não existe.</td></tr>
+<tr><td>Afirme o horário: “Te ligo amanhã às 10h”, “Nossa reunião fica quinta às 15h”.</td><td>Quem marca o horário conduz a negociação.</td></tr>
+<tr><td>Não peça permissão: nada de “tudo bem?”, “pode falar?” ou “desculpa incomodar”.</td><td>Pergunta de permissão devolve o controle ao cliente.</td></tr>
+<tr><td>Não mande simulação nem proposta antes do diagnóstico.</td><td>Número sem propósito vira comparação de parcela com o banco.</td></tr></table>
+<p>No CAPITAL, o “Conectar” é feito assim: você se apresenta e abre com uma pergunta sobre o objetivo do cliente, não com um pedido de licença.</p>
+<p class="fala">“[Nome], aqui é [consultor], do Grupo Capital DF. Você pediu uma simulação de [crédito] pelo [canal]. Estou te ligando porque por telefone a gente resolve em três minutos o que por mensagem leva três dias. Me conta: hoje você quer comprar, investir ou sair do aluguel?”</p>
+<p class="fala">Fechamento: “Com o que você me falou, já sei qual estratégia montar. Nossa reunião fica [dia] às [hora]. Vou te mostrar duas opções de grupo e a gente elimina a que não serve. Traga [quem decide junto].”</p></section>
+
+<section class="bloco"><h2>Autoavaliação de 10 segundos</h2>
+<p>Depois de cada diagnóstico, responda para você mesmo:</p>
+<ul><li>Descobri por que a busca começou agora?</li>
+<li>Entendi o propósito, os recursos para o lance e a parcela possível?</li>
+<li>Sei o prazo e quem decide junto?</li>
+<li>Evitei mandar simulação antes de diagnosticar?</li>
+<li>Fechei o próximo passo com dia e hora que eu afirmei?</li>
+<li>Registrei a anotação no Kuota e criei a próxima atividade?</li></ul>
+<p>Se três respostas forem “não”, não houve atendimento, só uma conversa.</p></section>
+
+<section class="bloco"><h2>Role-play (em dupla, 5 minutos)</h2>
+<p>O cliente diz: “Quero uma carta de R$ 400 mil, me manda a simulação.” Não mande. Faça duas perguntas de dor, uma de implicação com a calculadora e uma de visão de futuro, e feche com a reunião em horário afirmado. O colega avalia: você pediu permissão em algum momento? Chegou à dor real? O cliente pediu para avançar?</p></section>
+"""),
+
+dict(
+ id="tres-caminhos", etapa=4, slug="11-tres-caminhos-e-a-proposta", titulo="Três caminhos e a apresentação da proposta",
  resumo="Como escolher entre carta contemplada, contemplação programada e consórcio novo, e como apresentar.",
  tempo="20 min",
  objetivos=["Escolher o caminho certo a partir do diagnóstico.",
@@ -93,7 +162,7 @@ dict(
 """),
 
 dict(
- id="objecoes", etapa=4, slug="11-objecoes", titulo="Objeções: escutar antes de responder",
+ id="objecoes", etapa=4, slug="12-objecoes", titulo="Objeções: escutar antes de responder",
  resumo="O método para tratar qualquer objeção e as respostas validadas para as quinze mais comuns.",
  tempo="20 min + role-play",
  objetivos=["Aplicar reconhecer, investigar, esclarecer e confirmar.",
@@ -131,7 +200,7 @@ dict(
 """),
 
 dict(
- id="rotina-funil", etapa=5, slug="12-rotina-funil-e-kuota", titulo="Rotina, funil e registro no Kuota",
+ id="rotina-funil", etapa=5, slug="13-rotina-funil-e-kuota", titulo="Rotina, funil e registro no Kuota",
  resumo="O relógio do dia, as oito etapas do funil, o que registrar no Kuota e como acompanhar seus números.",
  tempo="20 min",
  objetivos=["Organizar o dia em blocos.",
@@ -184,7 +253,7 @@ dict(
 """),
 
 dict(
- id="cadencias-scripts", etapa=5, slug="13-cadencias-e-scripts", titulo="Cadências e scripts de WhatsApp",
+ id="cadencias-scripts", etapa=5, slug="14-cadencias-e-scripts", titulo="Cadências e scripts de WhatsApp",
  resumo="O que mandar em cada dia para lead novo, base antiga, atendimento travado e quem não atende.",
  tempo="20 min",
  objetivos=["Seguir a cadência D0 a D+14 do lead novo.",
@@ -234,7 +303,7 @@ dict(
 """),
 
 dict(
- id="avaliacao", etapa=5, slug="14-avaliacao-final", titulo="Avaliação final",
+ id="avaliacao", etapa=5, slug="15-avaliacao-final", titulo="Avaliação final",
  resumo="Estudos de caso, quiz, as 25 perguntas e o resumo de 5 minutos que fecham sua integração.",
  tempo="60 min",
  objetivos=["Resolver dois estudos de caso com cálculo.",
