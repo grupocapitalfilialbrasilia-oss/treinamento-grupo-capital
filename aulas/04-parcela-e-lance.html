@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 4: Parcela, reajuste e lance na calculadora · Grupo Capital DF</title>
+<link rel="stylesheet" href="../assets/aula.css"></head>
+<body data-aula="parcela-e-lance">
+<header class="topo"><div class="in"><a href="../index.html">← Trilha de treinamento</a><span>Aula 4 de 14</span></div></header>
+<main>
+<div class="player" data-nao-ler>
+<button id="ouvir" class="principal">🔊 Ouvir esta aula</button>
+<button id="parar">⏹ Parar</button>
+<select id="velocidade" aria-label="Velocidade"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select>
+<span class="estado" id="estado">Clique para ouvir a aula enquanto lê. Dois cliques num trecho pulam a leitura para ele.</span>
+
+</div>
+<article id="conteudo">
+<div class="etapa" data-nao-ler>Etapa 3 · Cálculos na calculadora</div>
+<h1>Parcela, reajuste e lance na calculadora</h1>
+<p class="resumo">As quatro contas que você faz na frente do cliente: parcela, parcela reduzida, lance embutido e crédito pelo lance.</p>
+<div class="meta" data-nao-ler><span>⏱ 20 min + exercícios</span></div>
+<div class="caixa objetivos"><h2>Nesta aula você vai</h2><ul><li>Calcular a parcela teórica de qualquer carta.</li><li>Mostrar o efeito do lance embutido no crédito.</li><li>Descobrir quanto crédito o recurso do cliente permite.</li></ul></div>
+
+
+<section class="bloco"><h2>1. Parcela teórica</h2>
+<p>Hipóteses do exemplo: crédito de R$ 200.000, taxa de administração de 20%, fundo de reserva de 2% e prazo de 200 meses.</p>
+<div class="calc"><div class="titulo">Calculadora comum · digite na ordem</div><ol>
+<li>200.000 × 1,22 = <span class="res">244.000</span> (total nominal: crédito mais 22% de taxas)</li>
+<li>244.000 ÷ 200 = <span class="res">1.220</span> (parcela teórica por mês)</li></ol></div>
+<p>É a parcela antes de reajustes e demais condições do contrato.</p></section>
+
+<section class="bloco"><h2>2. Reajuste e parcela reduzida</h2>
+<p>Com reajuste hipotético de 5%, o crédito de R$ 200 mil passa a R$ 210 mil, e a parcela sobe junto. Se o plano prevê parcela reduzida de 50%, a parcela de R$ 1.220 pode começar em R$ 610.</p>
+<div class="atencao">A recomposição depois da contemplação, o prazo e o saldo dependem do contrato. Não presuma que a parcela sempre dobra. Simule o orçamento do cliente depois da contemplação e num cenário com reajuste.</div></section>
+
+<section class="bloco"><h2>3. Lance embutido</h2>
+<div class="calc"><div class="titulo">Crédito de R$ 300 mil com 30% de embutido</div><ol>
+<li>300.000 × 30 % = <span class="res">90.000</span> (sai do crédito)</li>
+<li>300.000 − 90.000 = <span class="res">210.000</span> (crédito líquido para comprar)</li></ol></div></section>
+
+<section class="bloco"><h2>4. Quanto crédito o lance do cliente permite</h2>
+<p>Fórmula: crédito estimado = recurso próprio ÷ percentual de lance.</p>
+<div class="calc"><div class="titulo">Cliente com R$ 100 mil</div><ol>
+<li>Grupo com lance de referência de 40%: 100.000 ÷ 0,40 = <span class="res">250.000</span></li>
+<li>Grupo com 32%: 100.000 ÷ 0,32 = <span class="res">312.500</span></li></ol></div>
+<div class="atencao">Confira a base de cálculo do grupo. Percentual sobre o crédito é diferente de percentual sobre o saldo ou sobre o plano.</div></section>
+
+<section class="bloco"><h2>Exercícios</h2>
+<details><summary>Calcule a parcela teórica de R$ 300 mil com as mesmas hipóteses (22% de taxas, 200 meses).</summary><p>300.000 × 1,22 = 366.000; 366.000 ÷ 200 = R$ 1.830.</p></details>
+<details><summary>Crédito de R$ 450 mil com 25% de embutido. Quanto sobra para comprar?</summary><p>450.000 × 0,25 = 112.500; 450.000 − 112.500 = R$ 337.500.</p></details>
+<details><summary>Cliente tem R$ 80 mil de FGTS para lance num grupo de 40%. Qual crédito?</summary><p>80.000 ÷ 0,40 = R$ 200.000, se o percentual incidir sobre o crédito e o FGTS for aceito naquela modalidade.</p></details>
+</section>
+
+</article>
+<div class="caixa" data-nao-ler><h2>Material original</h2><ul class="conecta"><li><a href="../originais/formacao-grupo-capital.pdf" target="_blank" rel="noopener">Formação comercial Grupo Capital (guia do treinador)</a></li></ul></div>
+<div class="caixa" data-nao-ler><label class="conclusao"><input type="checkbox" id="concluida"> Concluí esta aula</label></div>
+<nav class="navegacao" data-nao-ler><a href="03-administradoras.html"><small>← Aula 3</small>Administradoras: regras lado a lado</a><a class="prox" href="05-custo-da-carta-contemplada.html"><small>Aula 5 →</small>Custo da carta contemplada, passo a passo</a></nav>
+</main>
+<script src="../assets/aula.js"></script>
+</body></html>

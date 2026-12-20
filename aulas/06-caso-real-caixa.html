@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 6: Prática: carta Caixa de R$ 1,121 milhão · Grupo Capital DF</title>
+<link rel="stylesheet" href="../assets/aula.css"></head>
+<body data-aula="caso-caixa">
+<header class="topo"><div class="in"><a href="../index.html">← Trilha de treinamento</a><span>Aula 6 de 14</span></div></header>
+<main>
+<div class="player" data-nao-ler>
+<button id="ouvir" class="principal">🔊 Ouvir esta aula</button>
+<button id="parar">⏹ Parar</button>
+<select id="velocidade" aria-label="Velocidade"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select>
+<span class="estado" id="estado">Clique para ouvir a aula enquanto lê. Dois cliques num trecho pulam a leitura para ele.</span>
+
+</div>
+<article id="conteudo">
+<div class="etapa" data-nao-ler>Etapa 3 · Cálculos na calculadora</div>
+<h1>Prática: carta Caixa de R$ 1,121 milhão</h1>
+<p class="resumo">Faça as contas sozinho numa carta real e confira as respostas.</p>
+<div class="meta" data-nao-ler><span>⏱ 20 min de prática</span></div>
+<div class="caixa objetivos"><h2>Nesta aula você vai</h2><ul><li>Repetir o passo a passo da aula 5 sem consulta.</li><li>Explicar ao cliente a diferença entre custo nominal e taxa efetiva.</li></ul></div>
+
+
+<section class="bloco"><h2>Os dados</h2>
+<table><tr><td>Crédito contratado</td><td>R$ 1.121.000</td></tr>
+<tr><td>Entrada</td><td>R$ 504.000</td></tr>
+<tr><td>Prazo restante</td><td>140 meses</td></tr>
+<tr><td>Parcela</td><td>R$ 6.671,37</td></tr></table>
+<p>Pegue a calculadora e faça cada passo antes de abrir a resposta.</p></section>
+
+<section class="bloco"><h2>Faça as contas</h2>
+<details><summary>1. Total das parcelas</summary><div class="calc"><ol><li>6.671,37 × 140 = <span class="res">R$ 933.991,80</span></li></ol></div></details>
+<details><summary>2. Crédito líquido</summary><div class="calc"><ol><li>1.121.000 − 504.000 = <span class="res">R$ 617.000,00</span></li></ol></div></details>
+<details><summary>3. Custo excedente</summary><div class="calc"><ol><li>933.991,80 − 617.000 = <span class="res">R$ 316.991,80</span></li></ol></div></details>
+<details><summary>4. Custo total em %</summary><div class="calc"><ol><li>316.991,80 ÷ 617.000 × 100 = <span class="res">51,38%</span></li></ol></div></details>
+<details><summary>5. Taxa média simples ao mês</summary><div class="calc"><ol><li>51,3763 ÷ 140 = <span class="res">0,37% a.m.</span></li></ol></div></details>
+<details><summary>6. Taxa média simples ao ano</summary><div class="calc"><ol><li>0,36697 × 12 = <span class="res">4,40% a.a.</span></li></ol></div><p>Algumas artes mostram 4,41% porque arredondaram antes. O cálculo preciso dá 4,40%.</p></details>
+<details><summary>7. Taxa efetiva na HP 12C</summary><div class="calc"><ol><li>f REG · g END · 140 n · 617000 PV · 6671.37 CHS PMT · 0 FV · i</li><li>Resultado: <span class="res">0,6364% a.m. · 7,91% a.a.</span></li></ol></div></details></section>
+
+<section class="bloco"><h2>Cuidado com as artes de redes sociais</h2>
+<p>Circulou uma arte com uma carta de R$ 101.726,28 e entrada de R$ 32.478,08 que tem dois problemas: a multiplicação 130 × 955,41 dá R$ 124.203,30 (e não R$ 124.183,08), e ela tira R$ 10.172,62 de taxas antes de calcular o percentual. Refeita corretamente:</p>
+<table><tr><td>Crédito líquido</td><td>R$ 69.248,20</td></tr>
+<tr><td>Total das parcelas</td><td>R$ 124.203,30</td></tr>
+<tr><td>Custo total</td><td>R$ 54.955,10 · 79,36% sobre o crédito líquido</td></tr>
+<tr><td>Taxa efetiva (HP 12C)</td><td>1,00% a.m. · 12,71% a.a.</td></tr></table>
+<div class="atencao">Tirar a taxa de administração gera um indicador parcial, não o custo total. Mostre sempre o custo integral.</div></section>
+
+<section class="bloco"><h2>Como explicar ao cliente</h2>
+<p class="fala">“O custo nominal desta carta é de 51% sobre o crédito líquido, o que dá uma média de 0,37% ao mês. Para comparar com um financiamento, a taxa certa é a efetiva, de 0,64% ao mês, ou 7,9% ao ano, sem reajustes.”</p></section>
+
+</article>
+<div class="caixa" data-nao-ler><h2>Material original</h2><ul class="conecta"><li><a href="../originais/calculo-custo-carta-caixa.pdf" target="_blank" rel="noopener">Guia de cálculo da carta contemplada (Caixa)</a></li></ul></div>
+<div class="caixa" data-nao-ler><label class="conclusao"><input type="checkbox" id="concluida"> Concluí esta aula</label></div>
+<nav class="navegacao" data-nao-ler><a href="05-custo-da-carta-contemplada.html"><small>← Aula 5</small>Custo da carta contemplada, passo a passo</a><a class="prox" href="07-planilha-da-carta-contemplada.html"><small>Aula 7 →</small>A planilha da carta contemplada</a></nav>
+</main>
+<script src="../assets/aula.js"></script>
+</body></html>

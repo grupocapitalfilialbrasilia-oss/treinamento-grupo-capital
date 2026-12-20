@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 5: Custo da carta contemplada, passo a passo · Grupo Capital DF</title>
+<link rel="stylesheet" href="../assets/aula.css"></head>
+<body data-aula="custo-carta">
+<header class="topo"><div class="in"><a href="../index.html">← Trilha de treinamento</a><span>Aula 5 de 14</span></div></header>
+<main>
+<div class="player" data-nao-ler>
+<button id="ouvir" class="principal">🔊 Ouvir esta aula</button>
+<button id="parar">⏹ Parar</button>
+<select id="velocidade" aria-label="Velocidade"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select>
+<span class="estado" id="estado">Clique para ouvir a aula enquanto lê. Dois cliques num trecho pulam a leitura para ele.</span>
+
+</div>
+<article id="conteudo">
+<div class="etapa" data-nao-ler>Etapa 3 · Cálculos na calculadora</div>
+<h1>Custo da carta contemplada, passo a passo</h1>
+<p class="resumo">Crédito líquido, custo total e taxa média na calculadora comum, e a taxa efetiva na HP 12C, com uma carta de R$ 100 mil.</p>
+<div class="meta" data-nao-ler><span>⏱ 25 min + prática</span></div>
+<div class="caixa objetivos"><h2>Nesta aula você vai</h2><ul><li>Calcular o crédito líquido e o custo total de uma carta.</li><li>Achar a taxa média simples ao mês e ao ano.</li><li>Achar a taxa efetiva na HP 12C e saber quando usar cada uma.</li></ul></div>
+
+
+<section class="bloco"><h2>Os dados da carta</h2>
+<table><tr><th>Item</th><th>Valor</th></tr>
+<tr><td>Crédito contemplado</td><td>R$ 100.000,00</td></tr>
+<tr><td>Entrada</td><td>R$ 30.000,00</td></tr>
+<tr><td>Prazo restante</td><td>100 meses</td></tr>
+<tr><td>Parcela mensal</td><td>R$ 1.000,00</td></tr></table>
+<p>Valores fictícios, para facilitar. Premissa: parcelas constantes, sem reajustes.</p></section>
+
+<section class="bloco"><h2>Na calculadora comum</h2>
+<div class="calc"><div class="titulo">Passo 1 · Crédito líquido: crédito menos entrada</div><ol><li>100.000 − 30.000 = <span class="res">70.000,00</span></li></ol></div>
+<div class="calc"><div class="titulo">Passo 2 · Total das parcelas: parcela vezes prazo</div><ol><li>1.000 × 100 = <span class="res">100.000,00</span></li></ol></div>
+<div class="calc"><div class="titulo">Passo 3 · Custo excedente: total das parcelas menos crédito líquido</div><ol><li>100.000 − 70.000 = <span class="res">30.000,00</span></li></ol></div>
+<div class="calc"><div class="titulo">Passo 4 · Custo total em %: custo ÷ crédito líquido × 100</div><ol><li>30.000 ÷ 70.000 × 100 = <span class="res">42,86%</span></li></ol></div>
+<div class="calc"><div class="titulo">Passo 5 · Taxa média simples ao mês: custo % ÷ prazo</div><ol><li>42,857142 ÷ 100 = <span class="res">0,43% a.m.</span></li></ol></div>
+<div class="calc"><div class="titulo">Passo 6 · Taxa média simples ao ano: mensal × 12 (sem arredondar antes)</div><ol><li>0,428571 × 12 = <span class="res">5,14% a.a.</span></li></ol></div></section>
+
+<section class="bloco"><h2>Na HP 12C: a taxa efetiva</h2>
+<p>Considera o crédito líquido hoje e as parcelas no fim de cada mês.</p>
+<div class="calc"><div class="titulo">HP 12C · modo END</div><ol>
+<li>f REG (limpa os registros)</li><li>g END (pagamentos no fim do mês)</li>
+<li>100 n (prazo)</li><li>70000 PV (crédito líquido)</li>
+<li>1000 CHS PMT (parcela negativa)</li><li>0 FV (saldo final)</li>
+<li>i → <span class="res">0,7557% a.m.</span>, que dá <span class="res">9,45% a.a.</span></li></ol></div></section>
+
+<section class="bloco"><h2>Como interpretar</h2>
+<div class="grade">
+<div><b>Média simples: 0,43% a.m.</b>Distribui o custo nominal pelo prazo total. É fácil de explicar.</div>
+<div><b>Taxa efetiva: 0,76% a.m.</b>Considera o valor do dinheiro no tempo. É a que se compara com financiamento.</div>
+</div>
+<div class="atencao">A média simples não é taxa efetiva nem CET. Para o custo integral, inclua todas as taxas, seguros e datas reais. Nunca tire a taxa de administração da conta para mostrar um custo menor.</div></section>
+
+<section class="bloco"><h2>Resumo</h2>
+<table><tr><td>Desembolso total</td><td>R$ 130.000 (entrada + parcelas)</td></tr>
+<tr><td>Custo excedente</td><td>R$ 30.000 · 42,86% sobre o crédito líquido</td></tr>
+<tr><td>Média simples</td><td>0,43% a.m. · 5,14% a.a.</td></tr>
+<tr><td>Taxa efetiva</td><td>0,76% a.m. · 9,45% a.a.</td></tr></table>
+<p>Na próxima aula você aplica o mesmo passo a passo numa carta real da Caixa.</p></section>
+
+</article>
+<div class="caixa" data-nao-ler><h2>Material original</h2><ul class="conecta"><li><a href="../originais/carta-100-mil-calculadora.pdf" target="_blank" rel="noopener">Carta de R$ 100 mil na calculadora (apresentação)</a></li></ul></div>
+<div class="caixa" data-nao-ler><label class="conclusao"><input type="checkbox" id="concluida"> Concluí esta aula</label></div>
+<nav class="navegacao" data-nao-ler><a href="04-parcela-e-lance.html"><small>← Aula 4</small>Parcela, reajuste e lance na calculadora</a><a class="prox" href="06-caso-real-caixa.html"><small>Aula 6 →</small>Prática: carta Caixa de R$ 1,121 milhão</a></nav>
+</main>
+<script src="../assets/aula.js"></script>
+</body></html>
