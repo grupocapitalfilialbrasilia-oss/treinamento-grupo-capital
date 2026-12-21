@@ -197,6 +197,8 @@ def falar(txt):
 
 # ---------- gravação ----------
 def _abertura(n, titulo, primeira):
+    if n is None:
+        return f"Oi, aqui é a Sarah, do Grupo Capital dê efe. Este é um treinamento rápido: {falar(titulo)}"
     if primeira:
         return (f"Olá! Eu sou a Sarah, secretária do Grupo Capital dê efe. Vou te acompanhar em toda a trilha de treinamento, "
                 f"lendo cada aula com você. Vamos começar pela aula {_n2w(n)}: {falar(titulo)}")
@@ -204,6 +206,8 @@ def _abertura(n, titulo, primeira):
 
 
 def _encerramento(n, total):
+    if n is None:
+        return "Fim do treinamento. Qualquer dúvida, fale com o seu gestor. Aqui é a Sarah, do Grupo Capital dê efe. Bom trabalho!"
     if n == total:
         return "Você chegou ao fim da trilha. Parabéns pela dedicação! Marque concluí esta aula e combine com o seu gestor a correção da avaliação. Aqui é a Sarah, do Grupo Capital dê efe. Conte comigo."
     return f"Fim da aula {_n2w(n)}. Quando terminar de estudar, marque concluí esta aula, lá no fim da página. Aqui é a Sarah, do Grupo Capital dê efe. Te espero na próxima!"
@@ -216,7 +220,10 @@ def gravar(repo, ids=None):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from aulas_1 import AULAS_1
     from aulas_2 import AULAS_2
+    from extras import EXTRAS
     aulas = AULAS_1 + AULAS_2
+    total = len(aulas)
+    aulas = aulas + EXTRAS
     kdir = os.environ.get("KOKORO_DIR", "/tmp/kmodel")
     voz = os.environ.get("SARAH_VOZ", "pf_dora")
     vel = float(os.environ.get("SARAH_VELOCIDADE", "1.0"))
@@ -226,13 +233,13 @@ def gravar(repo, ids=None):
     for i, a in enumerate(aulas):
         if ids and a["id"] not in ids:
             continue
-        n = i + 1
+        n = i + 1 if i < total else None
         with open(os.path.join(repo, "aulas", a["slug"] + ".html"), encoding="utf-8") as f:
             soup = BeautifulSoup(f.read(), "html.parser")
         segs = [(int(el["data-seg"]), _texto(el)) for el in soup.select("#conteudo [data-seg]")]
         falas = [("abertura", _abertura(n, a["titulo"], n == 1))]
         falas += [(s, falar(re.sub(r"\s+", " ", t))) for s, t in segs]
-        falas.append(("fim", _encerramento(n, len(aulas))))
+        falas.append(("fim", _encerramento(n, total)))
         hash_ = hashlib.sha1(json.dumps([voz, vel, falas], ensure_ascii=False).encode()).hexdigest()
         jpath = os.path.join(destino, a["id"] + ".json")
         mpath = os.path.join(destino, a["id"] + ".mp3")

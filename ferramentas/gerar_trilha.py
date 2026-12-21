@@ -5,6 +5,7 @@ from narracao import marcar_segmentos
 sys.path.insert(0, os.path.dirname(__file__))
 from aulas_1 import AULAS_1
 from aulas_2 import AULAS_2
+from extras import EXTRAS
 
 REPO = sys.argv[1]
 AULAS = AULAS_1 + AULAS_2
@@ -162,6 +163,22 @@ os.makedirs(os.path.join(REPO, "aulas"), exist_ok=True)
 for i, a in enumerate(AULAS):
     with open(os.path.join(REPO, "aulas", a["slug"] + ".html"), "w", encoding="utf-8") as f:
         f.write(marcar_segmentos(pagina_aula(i, a)))
+
+
+def pagina_extra(a):
+    h = pagina_aula(0, a)
+    h = h.replace(f"<span>Aula 1 de {len(AULAS)}</span>", "<span>Treinamento rápido</span>")
+    h = h.replace("<title>Aula 1:", "<title>Treinamento:")
+    h = h.replace(f"Etapa {a['etapa']} · {e(ETAPAS[a['etapa']][0])}", "Treinamento rápido")
+    ini, fim = h.index('<nav class="navegacao"'), h.index("</nav>") + len("</nav>")
+    nav = ('<nav class="navegacao" data-nao-ler><a href="../index.html"><small>←</small>Trilha de treinamento</a>'
+           '<a class="prox" href="13-rotina-funil-e-kuota.html"><small>Para revisar →</small>Rotina, funil e Kuota</a></nav>')
+    return h[:ini] + nav + h[fim:]
+
+
+for a in EXTRAS:
+    with open(os.path.join(REPO, "aulas", a["slug"] + ".html"), "w", encoding="utf-8") as f:
+        f.write(marcar_segmentos(pagina_extra(a)))
 with open(os.path.join(REPO, "index.html"), "w", encoding="utf-8") as f:
     f.write(pagina_indice())
 print(len(AULAS), "aulas geradas")
