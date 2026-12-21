@@ -12,6 +12,7 @@ dict(
 <section class="bloco"><h2>Quem é esse cliente</h2>
 <p>São pessoas que já têm um consórcio direto com o banco ou com a administradora. Elas já entendem o produto e já pagam parcela. O que normalmente falta é <b>estratégia</b>: quando e como ofertar lance, quanto usar de recurso próprio ou de FGTS, e o que fazer com o crédito depois.</p>
 <p>O objetivo da cadência é apresentar o Grupo Capital DF e oferecer uma <b>análise gratuita da cota</b>. A partir dela, mostramos a contemplação programada: o estudo do histórico do grupo e a estratégia de lance (aula 4).</p>
+<p>No Kuota, esses clientes ficam no funil <b>Listas</b>. É lá que você encontra cada um e acompanha em que dia da cadência ele está.</p>
 <p>Entram 100 clientes por dia útil na cadência, e no sábado só pela manhã. Por isso, ligação atrasada vira fila. Cuide da sua agenda todo dia.</p></section>
 
 <section class="bloco"><h2>O roteiro de 20 dias</h2>
