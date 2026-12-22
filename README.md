@@ -7,4 +7,5 @@ Site publicado pelo GitHub Pages: https://grupocapitalfilialbrasilia-oss.github.
 - `ferramentas/narracao.py` grava os áudios da Sarah (voz neural Kokoro, pf_dora). Depois de mudar uma aula: `python3 ferramentas/gerar_trilha.py .` e `python3 ferramentas/narracao.py .` (só regrava o que mudou).
 - `originais/` guarda os materiais de origem em PDF.
 - `manual-das-administradoras.html`, `aula-carta-contemplada.html` e `simulador-alavancagem.html` são materiais completos ligados às aulas 3, 7 e 8.
+- `simulador-apresentacao.html` é o simulador para usar com o cliente; abre pela página inicial e pela aula 8.
 - `ferramentas/`: conteúdo das aulas (aulas_1.py, aulas_2.py) e o gerador. Para mudar uma aula, edite o conteúdo e rode `python3 ferramentas/gerar_trilha.py .`
