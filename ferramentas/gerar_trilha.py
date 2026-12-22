@@ -16,6 +16,13 @@ ETAPAS = {
     4: ("Método comercial", "Semana 3", "A conversa consultiva, as perguntas do Método QR, a escolha do caminho e as objeções."),
     5: ("Atendimento na prática", "Semana 4", "Rotina, Kuota, cadências, scripts e avaliação final."),
 }
+# Simuladores que o corretor abre direto da página inicial, sem entrar numa aula.
+SIMULADORES = [
+    ("Simulador para apresentação", "simulador-apresentacao.html",
+     "Para mostrar ao cliente: vender a carta, comprar o imóvel ou ter várias cotas."),
+    ("Simulador de alavancagem", "simulador-alavancagem.html",
+     "Para estudar e montar a estratégia com várias cotas (aula 8)."),
+]
 e = html.escape
 
 
@@ -32,6 +39,9 @@ def pagina_aula(i, a):
     if a.get("material"):
         rot, href = a["material"]
         material = f'<p><a class="abrir-material" href="../{href}">{e(rot)} →</a></p>'
+    if a.get("material_extra"):  # fora do áudio, para não mudar a narração já gravada
+        rot, href, desc = a["material_extra"]
+        material += f'<div class="caixa" data-nao-ler><p>{e(desc)}</p><a class="abrir-material sec" href="../{href}">{e(rot)} →</a></div>'
     fontes = ""
     if a.get("fonte"):
         itens = "".join(f'<li><a href="../{href}" target="_blank" rel="noopener">{e(rot)}</a></li>' for rot, href in a["fonte"])
@@ -80,6 +90,9 @@ def pagina_indice():
     dados = [dict(id=a["id"], n=i + 1, titulo=a["titulo"], resumo=a["resumo"], tempo=a["tempo"],
                   etapa=a["etapa"], href=f"aulas/{a['slug']}.html") for i, a in enumerate(AULAS)]
     etapas = [dict(n=k, nome=v[0], semana=v[1], desc=v[2]) for k, v in ETAPAS.items()]
+    simuladores = "".join(
+        f'<a class="aula" href="{href}"><span class="n">↗</span><span><b>{e(nome)}</b><span class="r">{e(desc)}</span></span></a>'
+        for nome, href, desc in SIMULADORES)
     return """<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -109,6 +122,8 @@ def pagina_indice():
  .aula b { display:block; }
  .aula span.r { color:var(--suave); font-size:14px; }
  .aula .t { margin-left:auto; font-size:12px; color:var(--suave); white-space:nowrap; }
+ .simuladores h2 { margin:0 0 10px; }
+ .simuladores .lista { margin-left:0; }
  .dica { font-size:14px; color:var(--suave); margin-top:30px; }
  @media (max-width:600px) { .lista { margin-left:0; } .aula .t { display:none; } }
 </style></head>
@@ -124,6 +139,7 @@ def pagina_indice():
 <div id="frase"></div>
 <a class="continuar" id="continuar" href="#">Começar a trilha →</a>
 </section>
+<section class="simuladores"><h2>Simuladores</h2><div class="lista">""" + simuladores + """</div></section>
 <div id="trilha"></div>
 <p class="dica">Seu progresso fica salvo neste navegador. Marque “Concluí esta aula” no fim de cada aula. Leia na ordem: cada aula usa o que veio antes.</p>
 </main>

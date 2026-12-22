@@ -313,6 +313,8 @@ dict(
             "Testar a estratégia em cenários ruins antes de apresentar.",
             "Usar o simulador de alavancagem."],
  material=("Abrir o simulador de alavancagem", "simulador-alavancagem.html"),
+ material_extra=("Abrir o simulador para apresentação", "simulador-apresentacao.html",
+                 "Na frente do cliente, use o simulador para apresentação. Ele tem três cenários: vender a carta, comprar o imóvel e ter várias cotas. Em “Ajustar valores”, coloque os números da proposta antes de mostrar."),
  fonte=[("Plano operacional do consultor (seção 08)", "originais/plano-operacional.pdf")],
  html="""
 <section class="bloco"><h2>O que é alavancagem patrimonial</h2>

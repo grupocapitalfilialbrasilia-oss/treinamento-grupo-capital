@@ -175,16 +175,16 @@ function desenhar(){
   n=card('O aluguel rende',brl(x.renda),brl(x.bruto)+' menos despesas')+card('A parcela custa',brl(x.parcela),'por mês, depois de contemplar')+card(x.sobra<0?'Você completa':'Sobra por mês',brl(Math.abs(x.sobra)),x.sobra<0?'por mês, do seu bolso':'antes de impostos','key',cor(x.sobra));
   b=barra('O aluguel rende',x.renda,mx,1)+barra('A parcela custa',x.parcela,mx);
   f='O crédito corrigido é de '+brl(x.credito)+'. Este aluguel equivale a '+pc(x.taxa)+' desse valor por mês: confirme se o crédito compra um imóvel que alugue por isso.';
-  av=(ref?'Aluguel e diária: exemplos de anúncios de '+r[0]+' consultados em 02/12/2026, não médias. ':'Aluguel e diária informados por você. ')+(s.tipo?'Ocupação de '+pc(s.ocup)+' é hipótese. ':'Meses vazios não estão na conta. ');
+  av=(ref?'Aluguel e diária: exemplos de anúncios de '+r[0]+' consultados em 02/12/2026, não médias. ':'Aluguel e diária informados por você. ')+(s.tipo?'Ocupação de '+pc(s.ocup)+' é hipótese. ':'Meses vazios não estão na conta. ')+'O aluguel está em valores de hoje, sem reajuste. A parcela depois de contemplar é uma referência: a administradora pode recalculá-la conforme o contrato.';
  }else{
   const x=cotas(m,s),rec=x.venda,tot=s.qtd*x.pago,mx=Math.max(rec,tot,1),pl=x.n>1;
-  n=card('Na cota vendida, '+(x.sobra<0?'falta':'sobra'),brl(Math.abs(x.sobra)),'vende por '+brl(x.venda)+', pagou '+brl(x.pago),'',cor(x.sobra))+card(x.n+(pl?' cotas continuam':' cota continua'),brl(x.creditoFica),'em crédito a contemplar, por '+brl(x.mensal)+' ao mês')+card(x.total<0?'Do seu bolso até aqui':'No caixa até aqui',brl(Math.abs(x.total)),'venda menos tudo o que foi pago','key',cor(x.total));
+  n=card('Na cota vendida, '+(x.sobra<0?'falta':'sobra'),brl(Math.abs(x.sobra)),'vende por '+brl(x.venda)+', pagou '+brl(x.pago),'',cor(x.sobra))+card(x.n+(pl?' cotas continuam':' cota continua'),brl(x.creditoFica),(pl?'em crédito somado a contemplar, por '+brl(x.mensal)+' ao mês no total':'em crédito a contemplar, por '+brl(x.mensal)+' ao mês'))+card(x.total<0?'Do seu bolso até aqui':'No caixa até aqui',brl(Math.abs(x.total)),'venda de uma cota menos o que foi pago nas '+s.qtd,'key',cor(x.total));
   b=barra('Pago nas '+s.qtd+' cotas',tot,mx)+barra('Recebido na venda',rec,mx,1);
   f=x.total<0?'A venda de uma cota ainda não cobre o que foi pago em todas. Você tem '+brl(-x.total)+' investidos '+(pl?'nas '+x.n+' cotas que continuam':'na cota que continua')+' concorrendo.':'A venda de uma cota cobre tudo o que foi pago até aqui, e '+(pl?'as outras '+x.n+' continuam':'a outra continua')+' concorrendo.';
   av='O ágio é uma hipótese e depende de haver comprador. As cotas que continuam têm parcelas a pagar.';
  }
  $('nums').innerHTML=n;$('bars').innerHTML=b;$('say').textContent=f;
- $('aviso').textContent='Simulação educativa, com correção de '+pc(s.corr)+' ao ano. Contemplação não tem data garantida e não há garantia de retorno. '+av+' Valem as regras do grupo e do contrato.';
+ $('aviso').textContent='Simulação educativa, com correção anual pelo INCC estimada em '+pc(s.corr)+'. O mês da contemplação é uma projeção para montar o plano, que ajustamos com o estudo do histórico do grupo. Os resultados são estimativas e podem variar. '+av+' Valem as regras do grupo e do contrato.';
  guardar();
 }
 const ir=t=>{s.tela=(t+3)%3;desenhar()};
