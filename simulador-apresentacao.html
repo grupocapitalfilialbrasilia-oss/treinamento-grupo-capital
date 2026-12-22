@@ -100,11 +100,13 @@ dialog p{color:var(--muted);font-size:14px;margin:6px 0}
 <div class="grid">
 <label>Crédito por cota (R$)<input name="credito" type="number" min="1000" max="100000000" step="0.01" required></label>
 <label>Parcela até contemplar (R$)<input name="antes" type="number" min="1" max="10000000" step="0.01" required></label>
-<label>Parcela depois de contemplar (R$)<input name="depois" type="number" min="1" max="10000000" step="0.01" required></label>
+<label>Parcela cheia, sem redução (R$)<input name="depois" type="number" min="1" max="10000000" step="0.01" required></label>
 <label>Ágio na venda (%)<input name="agio" type="number" min="0" max="100" step="0.1" required></label>
 <label>Correção anual (%)<input name="corr" type="number" min="0" max="50" step="0.1" required></label>
 <label>Primeira correção<select name="ini"><option value="12">No 12º mês</option><option value="13">No 13º mês</option></select></label>
-<p class="wide">Ao mudar o crédito, as parcelas mudam na mesma proporção. Confira com a proposta.</p>
+<label>Prazo do plano (meses)<input name="prazo" type="number" min="132" max="480" step="1" required></label>
+<label>Diferença da parcela reduzida<select name="regra"><option value="0">Diluída nas parcelas restantes</option><option value="1">Descontada do crédito</option></select></label>
+<p class="wide">Até contemplar, a parcela é reduzida. Cada administradora cobra essa diferença de um jeito: confira a regra e o prazo na proposta. Ao mudar o crédito, as parcelas mudam na mesma proporção.</p>
 <label>Aluguel mensal (R$)<input name="aluguel" type="number" min="0" max="10000000" step="0.01" required></label>
 <label>Despesas do aluguel mensal (%)<input name="despAl" type="number" min="0" max="100" step="0.1" required></label>
 <label>Diária da temporada (R$)<input name="diaria" type="number" min="0" max="1000000" step="0.01" required></label>
@@ -122,7 +124,7 @@ const brl=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maxi
 const pc=v=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(v)+'%';
 // Referências de Brasília do simulador original, consultadas em 02/12/2026: [região, aluguel mensal, diária]
 const MERCADO=[['Águas Claras',2400,145],['Plano Piloto',3100,184],['Noroeste',3700,186],['Asa Sul',3100,169],['Asa Norte',2000,144],['Lago Sul',2500,550],['Lago Norte',2200,116]];
-const PADRAO={credito:200000,antes:526.2,depois:1052.4,agio:20,corr:5,ini:12,aluguel:2400,despAl:15,diaria:145,ocup:50,despT:35,fixoT:600,reg:0,qtd:5,mes:12,tipo:0,tela:0};
+const PADRAO={credito:200000,antes:526.2,depois:1052.4,agio:20,corr:5,ini:12,aluguel:2400,despAl:15,diaria:145,ocup:50,despT:35,fixoT:600,prazo:240,regra:0,reg:0,qtd:5,mes:12,tipo:0,tela:0};
 const CHAVE='gc-apresentacao-1';
 let s={...PADRAO};
 try{const g=JSON.parse(localStorage.getItem(CHAVE)||'{}');for(const k in PADRAO)if(Number.isFinite(g[k]))s[k]=g[k];}catch(e){}
@@ -133,14 +135,18 @@ const fator=(m,c)=>Math.pow(1+c.corr/100,m<c.ini?0:Math.floor((m-c.ini)/12)+1);
 const credito=(m,c)=>c.credito*fator(m,c);
 const pago=(m,c)=>{let t=0;for(let i=1;i<=m;i++)t+=c.antes*fator(i,c);return t};
 function venda(m,c){const p=pago(m,c),v=credito(m,c)*c.agio/100;return{pago:p,venda:v,sobra:v-p}}
+// Metade não paga até contemplar, no valor corrigido do mês. regra 0: diluída nas parcelas restantes; regra 1: descontada do crédito.
+const diferenca=(m,c)=>Math.max(0,c.depois-c.antes)*m*fator(m,c);
 function imovel(m,c){
  const bruto=c.tipo?c.diaria*30*c.ocup/100:c.aluguel;
  const renda=c.tipo?bruto*(1-c.despT/100)-c.fixoT:bruto*(1-c.despAl/100);
- const parcela=c.depois*fator(m,c);
- return{credito:credito(m,c),bruto,renda,parcela,sobra:renda-parcela,taxa:bruto/credito(m,c)*100};
+ const dif=diferenca(m,c),restam=Math.max(1,c.prazo-m);
+ const parcela=c.depois*fator(m,c)+(c.regra?0:dif/restam);
+ const livre=Math.max(0,credito(m,c)-(c.regra?dif:0));
+ return{credito:livre,dif,restam,bruto,renda,parcela,sobra:renda-parcela,taxa:livre?bruto/livre*100:0};
 }
 function cotas(m,c){const v=venda(m,c),n=c.qtd-1;return{...v,n,creditoFica:n*credito(m,c),pagoFica:n*v.pago,mensal:n*c.antes*fator(m,c),total:v.venda-c.qtd*v.pago}}
-window.Contas={fator,credito,pago,venda,imovel,cotas,PADRAO};
+window.Contas={diferenca,fator,credito,pago,venda,imovel,cotas,PADRAO};
 
 const tempo=m=>{const a=Math.floor(m/12),r=m%12,p=[];if(a)p.push(a+(a>1?' anos':' ano'));if(r)p.push(r+(r>1?' meses':' mês'));return p.join(' e ')};
 const card=(t,v,n,k='',cor='')=>`<div class="num ${k}"><p>${t}</p><strong class="${cor}">${v}</strong><small>${n}</small></div>`;
@@ -155,7 +161,7 @@ function desenhar(){
  document.querySelectorAll('[data-for]').forEach(e=>e.hidden=!e.dataset.for.split(' ').includes(String(t)));
  $('q').textContent=PERG[t];
  const cada=t===2?s.qtd+' cotas de ':'Carta de ';
- $('base').textContent=cada+brl(s.credito)+(t===1?', parcela de '+brl(s.depois)+' depois de contemplar':', parcela de '+brl(s.antes)+(t===2?' cada':'')+' até contemplar');
+ $('base').textContent=cada+brl(s.credito)+(t===1?', parcela de '+brl(s.antes)+' até contemplar e parcela cheia de '+brl(s.depois):', parcela de '+brl(s.antes)+(t===2?' cada':'')+' até contemplar');
  $('mes').value=m;$('mes').setAttribute('aria-valuetext',tempo(m));
  $('quando').innerHTML=(t===2?'Uma cota contemplada e vendida com ':'Contemplação com ')+'<b>'+tempo(m)+'</b>';
  const ag=[...new Set([20,30,s.agio])].sort((a,b)=>a-b);
@@ -172,10 +178,10 @@ function desenhar(){
   av='O ágio é uma hipótese e depende de haver comprador.';
  }else if(t===1){
   const x=imovel(m,s),mx=Math.max(x.renda,x.parcela,1);
-  n=card('O aluguel rende',brl(x.renda),brl(x.bruto)+' menos despesas')+card('A parcela custa',brl(x.parcela),'por mês, depois de contemplar')+card(x.sobra<0?'Você completa':'Sobra por mês',brl(Math.abs(x.sobra)),x.sobra<0?'por mês, do seu bolso':'antes de impostos','key',cor(x.sobra));
+  n=card('O aluguel rende',brl(x.renda),brl(x.bruto)+' menos despesas')+card('A parcela custa',brl(x.parcela),x.dif?(s.regra?'por mês, sem a diferença, que sai do crédito':'por mês, com a diferença diluída em '+x.restam+' parcelas'):'por mês, depois de contemplar')+card(x.sobra<0?'Você completa':'Sobra por mês',brl(Math.abs(x.sobra)),x.sobra<0?'por mês, do seu bolso':'antes de impostos','key',cor(x.sobra));
   b=barra('O aluguel rende',x.renda,mx,1)+barra('A parcela custa',x.parcela,mx);
-  f='O crédito corrigido é de '+brl(x.credito)+'. Este aluguel equivale a '+pc(x.taxa)+' desse valor por mês: confirme se o crédito compra um imóvel que alugue por isso.';
-  av=(ref?'Aluguel e diária: exemplos de anúncios de '+r[0]+' consultados em 02/12/2026, não médias. ':'Aluguel e diária informados por você. ')+(s.tipo?'Ocupação de '+pc(s.ocup)+' é hipótese. ':'Meses vazios não estão na conta. ')+'O aluguel está em valores de hoje, sem reajuste. A parcela depois de contemplar é uma referência: a administradora pode recalculá-la conforme o contrato.';
+  f=(s.regra&&x.dif?'O crédito corrigido, já sem a diferença de '+brl(x.dif)+', é de ':'O crédito corrigido é de ')+brl(x.credito)+'. Este aluguel equivale a '+pc(x.taxa)+' desse valor por mês: confirme se o crédito compra um imóvel que alugue por isso.';
+  av=(ref?'Aluguel e diária: exemplos de anúncios de '+r[0]+' consultados em 02/12/2026, não médias. ':'Aluguel e diária informados por você. ')+(s.tipo?'Ocupação de '+pc(s.ocup)+' é hipótese. ':'Meses vazios não estão na conta. ')+'O aluguel está em valores de hoje, sem reajuste. '+(x.dif?'A diferença da parcela reduzida foi '+(s.regra?'descontada do crédito':'diluída no prazo de '+s.prazo+' meses')+'; a regra depende da administradora.':'');
  }else{
   const x=cotas(m,s),rec=x.venda,tot=s.qtd*x.pago,mx=Math.max(rec,tot,1),pl=x.n>1;
   n=card('Na cota vendida, '+(x.sobra<0?'falta':'sobra'),brl(Math.abs(x.sobra)),'vende por '+brl(x.venda)+', pagou '+brl(x.pago),'',cor(x.sobra))+card(x.n+(pl?' cotas continuam':' cota continua'),brl(x.creditoFica),(pl?'em crédito somado a contemplar, por '+brl(x.mensal)+' ao mês no total':'em crédito a contemplar, por '+brl(x.mensal)+' ao mês'))+card(x.total<0?'Do seu bolso até aqui':'No caixa até aqui',brl(Math.abs(x.total)),'venda de uma cota menos o que foi pago nas '+s.qtd,'key',cor(x.total));
@@ -204,7 +210,7 @@ document.addEventListener('keydown',e=>{
 });
 $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
 document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia');
-const F=$('form').elements,CAMPOS=['credito','antes','depois','agio','corr','ini','aluguel','despAl','diaria','ocup','despT','fixoT'];
+const F=$('form').elements,CAMPOS=['credito','antes','depois','agio','corr','ini','prazo','regra','aluguel','despAl','diaria','ocup','despT','fixoT'];
 let base;
 const preencher=c=>{CAMPOS.forEach(k=>F[k].value=c[k]);base={credito:c.credito,antes:c.antes,depois:c.depois}};
 $('cfg').onclick=()=>{preencher(s);$('dlg').showModal()};
