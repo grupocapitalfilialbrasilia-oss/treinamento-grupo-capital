@@ -22,6 +22,8 @@ SIMULADORES = [
      "Para mostrar ao cliente: vender a carta, comprar o imóvel ou ter várias cotas."),
     ("Simulador de alavancagem", "simulador-alavancagem.html",
      "Para estudar e montar a estratégia com várias cotas (aula 8)."),
+    ("Alavancagem financeira (site)", "https://grupocapitaldf.com.br/alavancagem",
+     "Página do nosso site para mostrar ao cliente: compra à vista ou alavancagem, ano a ano."),
 ]
 e = html.escape
 
