@@ -5,12 +5,12 @@ Dois usos:
     que a Sarah lê, para o player destacar o trecho na tela durante o áudio.
   - python3 ferramentas/narracao.py <repo> [id ...]: grava os MP3 em audio/sarah/<id>.mp3
     e os tempos de cada trecho em audio/sarah/<id>.json. Só regrava a aula cujo texto mudou.
-    Precisa de: pip install kokoro-onnx soundfile num2words beautifulsoup4, ffmpeg, e os
-    arquivos kokoro-v1.0.onnx e voices-v1.0.bin (github.com/thewh1teagle/kokoro-onnx, releases
-    model-files-v1.0) na pasta indicada por KOKORO_DIR (padrão /tmp/kmodel).
-Voz: pf_dora (feminina, português do Brasil), modelo neural Kokoro 82M (licença Apache 2.0).
+    Precisa de: pip install supertonic num2words beautifulsoup4 numpy, e ffmpeg. O modelo é baixado
+    do Hugging Face na primeira vez (se a rede bloquear, tente com HF_HUB_DISABLE_XET=1).
+Voz: F3 do Supertonic 3 (feminina grave, licença OpenRAIL-M, que pede avisar que a voz é gerada por
+computador: o aviso está no player). Respiração, pausas e trilha sonora: ver trilha_sonora.py.
 """
-import hashlib, json, os, re, subprocess, sys, tempfile
+import hashlib, json, os, re, subprocess, sys
 
 from bs4 import BeautifulSoup
 
@@ -86,8 +86,8 @@ def marcar_segmentos(html):
 SIGLAS = {
     "FGTS": "efe gê tê ésse", "HP 12C": "agá pê doze cê", "JP3": "jota pê três", "P-A-G-G-F": "pê, a, gê, gê, efe",
     "QR": "quê érre", "SPIN": "Spin", "CAPITAL": "Capital", "CNP": "cê ene pê", "CRECI": "Creci", "PDF": "pê dê efe",
-    "BACEN": "Banco Central", "INCC": "í ene cê cê", "IPCA": "í pê cê a", "CPF": "cê pê efe", "CNPJ": "cê ene pê jota",
-    "PJ": "pê jota", "PF": "pê efe", "DF": "dê efe", "TR": "tê érre", "SFH": "ésse efe agá", "ITBI": "í tê bê í",
+    "BACEN": "Banco Central", "INCC": "i ene cê cê", "INPC": "i ene pê cê", "PPPTA": "pê pê pê tê a", "IPCA": "i pê cê a", "CPF": "cê pê efe", "CNPJ": "cê ene pê jota",
+    "PJ": "pê jota", "PF": "pê efe", "DF": "dê efe", "TR": "tê érre", "SFH": "ésse efe agá", "ITBI": "i tê bê i",
     "CET": "cê é tê", "BANT": "Bant", "RH": "érre agá", "WhatsApp": "uatsápi", "Kuota": "Cuota", "Drive": "Dráive",
     "online": "onláine", "role-play": "rôul plei", "Coach Selling": "côuch séling", "lead": "líde", "leads": "lídis",
     "follow-up": "follou âp", "Face to Face Selling": "feice tu feice séling",
@@ -104,6 +104,8 @@ def _numero(txt):
     txt = txt.strip()
     if "," in txt:
         inteiro, frac = txt.split(",", 1)
+        if not frac.strip("0"):
+            frac = ""  # 70.000,00 se lê "setenta mil"
     else:
         inteiro, frac = txt, ""
     inteiro = inteiro.replace(".", "") or "0"
@@ -167,7 +169,9 @@ def falar(txt):
     for k in sorted(SIGLAS, key=len, reverse=True):
         t = re.sub(r"(?<![\wÀ-ú])" + re.escape(k) + r"(?![\wÀ-ú])", SIGLAS[k], t)
     t = t.replace("a.m.", "ao mês").replace("a.a.", "ao ano").replace("arts.", "artigos").replace("art.", "artigo")
+    t = re.sub(r"\bXº mês\b", "mês xis", t)
     t = re.sub(r"\bnº\s?", "número ", t)
+    t = re.sub(r"\bRes\.(?=\s)", "Resolução", t)
     t = re.sub(r"\bD\+(\d+)", r"D mais \1", t)
     t = re.sub(r"\bD0\b", "D zero", t)
     t = re.sub(r"\b(\d{1,2})h(\d{2})?\s?[–-]\s?(\d{1,2})h(\d{2})?\b",
@@ -213,57 +217,112 @@ def _encerramento(n, total):
     return f"Fim da aula {_n2w(n)}. Quando terminar de estudar, marque concluí esta aula, lá no fim da página. Aqui é a Sarah, do Grupo Capital dê efe. Te espero na próxima!"
 
 
+DEZENAS = "vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa"
+UNIDADES = "uma?|dois|duas|três|quatro|cinco|seis|sete|oito|nove"
+
+
+def _ligar_numeros(t):
+    """Une dezena e unidade: sem o hífen, a voz F3 lê "vinte e dois" como "vinte" e "dois" separados."""
+    t = re.sub(rf"\b({DEZENAS}) e ({UNIDADES})\b", lambda m: m.group(1).replace("vinte", "vinti") + "-e-" + m.group(2), t)
+    t = re.sub(r"\b(\w*centos) e dez\b", r"\1-i-dez", t)
+    return re.sub(rf"^({UNIDADES}|dez)\. ", r"\1: ", t)  # títulos numerados
+
+
+VERSAO = 3          # aumente para regravar tudo depois de mudar voz, pausas ou mixagem
+VELOCIDADE = 0.92
+ENTRADA, SAIDA = 2.2, 4.5            # segundos só de música no começo e no fim
+PAUSA_FRASE, PAUSA_ITEM, PAUSA_TRECHO, PAUSA_TITULO = 0.6, 0.6, 0.9, 1.1
+
+
+def _frases(txt):
+    """Divide em frases, juntando as muito curtas, que soam melhor lidas com a vizinha."""
+    out = []
+    for f in re.split(r"(?<=[.!?])\s+(?=[^\W\d_])", txt):
+        if out and (len(out[-1]) < 30 or len(f) < 20):
+            out[-1] += " " + f
+        else:
+            out.append(f)
+    return out
+
+
 def gravar(repo, ids=None):
     import numpy as np
-    import soundfile as sf
-    from kokoro_onnx import Kokoro
+    from supertonic import TTS
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from aulas_1 import AULAS_1
     from aulas_2 import AULAS_2
     from extras import EXTRAS
+    import trilha_sonora as ts
     aulas = AULAS_1 + AULAS_2
     total = len(aulas)
     aulas = aulas + EXTRAS
-    kdir = os.environ.get("KOKORO_DIR", "/tmp/kmodel")
-    voz = os.environ.get("SARAH_VOZ", "pf_dora")
-    vel = float(os.environ.get("SARAH_VELOCIDADE", "1.0"))
-    k = Kokoro(os.path.join(kdir, "kokoro-v1.0.onnx"), os.path.join(kdir, "voices-v1.0.bin"))
+    voz = os.environ.get("SARAH_VOZ", "F3")
+    vel = float(os.environ.get("SARAH_VELOCIDADE", str(VELOCIDADE)))
+    tts = estilo = musica = None
     destino = os.path.join(repo, "audio", "sarah")
     os.makedirs(destino, exist_ok=True)
+
+    def dizer(frase):
+        w, _ = tts.synthesize(_ligar_numeros(frase), voice_style=estilo, lang="pt", speed=vel, total_steps=8)
+        w = np.asarray(w, dtype=np.float64).squeeze()
+        alto = np.flatnonzero(np.abs(w) > np.abs(w).max() * 0.015)
+        w = w[max(0, alto[0] - int(.04 * ts.SR)):alto[-1] + int(.08 * ts.SR)]
+        borda = int(.02 * ts.SR)
+        w[:borda] *= np.linspace(0, 1, borda)
+        w[-borda:] *= np.linspace(1, 0, borda)
+        forte = np.abs(w) > np.abs(w).max() * 0.05
+        return w * ts._db(ts.VOZ_DB) / ts._rms(w[forte])
+
     for i, a in enumerate(aulas):
         if ids and a["id"] not in ids:
             continue
         n = i + 1 if i < total else None
         with open(os.path.join(repo, "aulas", a["slug"] + ".html"), encoding="utf-8") as f:
             soup = BeautifulSoup(f.read(), "html.parser")
-        segs = [(int(el["data-seg"]), _texto(el)) for el in soup.select("#conteudo [data-seg]")]
+        els = {int(el["data-seg"]): el for el in soup.select("#conteudo [data-seg]")}
         falas = [("abertura", _abertura(n, a["titulo"], n == 1))]
-        falas += [(s, falar(re.sub(r"\s+", " ", t))) for s, t in segs]
+        falas += [(s, falar(re.sub(r"\s+", " ", _texto(el)))) for s, el in els.items()]
         falas.append(("fim", _encerramento(n, total)))
-        hash_ = hashlib.sha1(json.dumps([voz, vel, falas], ensure_ascii=False).encode()).hexdigest()
+        hash_ = hashlib.sha1(json.dumps([VERSAO, voz, vel, falas], ensure_ascii=False).encode()).hexdigest()
         jpath = os.path.join(destino, a["id"] + ".json")
         mpath = os.path.join(destino, a["id"] + ".mp3")
         if os.path.exists(jpath) and os.path.exists(mpath):
             with open(jpath) as f:
                 if json.load(f).get("hash") == hash_:
                     print("sem mudança:", a["id"]); continue
-        partes, tempos, pos, sr = [], [], 0.0, 24000
-        for seg, txt in falas:
-            audio, sr = k.create(txt, voice=voz, speed=vel, lang="pt-br")
-            pausa = 0.7 if (seg == "abertura" or (isinstance(seg, int) and soup.select_one(f'[data-seg="{seg}"]').name in ("h2", "h3"))) else 0.4
+        if tts is None:
+            tts = TTS(intra_op_num_threads=int(os.environ.get("SARAH_THREADS", "0")) or None)
+            estilo, musica = tts.get_voice_style(voz), ts.camadas()
+        partes, tempos, falando, pos = [np.zeros(int(ENTRADA * ts.SR))], [], [], int(ENTRADA * ts.SR)
+        cresce_de, desde_respiro = 0, 0.0
+        for ordem, (seg, txt) in enumerate(falas):
             if isinstance(seg, int):
-                tempos.append([seg, round(pos, 2)])
-            partes.append(audio.astype(np.float32))
-            partes.append(np.zeros(int(sr * pausa), dtype=np.float32))
-            pos += len(audio) / sr + pausa
-        with tempfile.TemporaryDirectory() as tmp:
-            wav = os.path.join(tmp, "a.wav")
-            sf.write(wav, np.concatenate(partes), sr)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-ac", "1", "-ar", "24000",
-                            "-codec:a", "libmp3lame", "-b:a", "48k", mpath], check=True)
+                tempos.append([seg, round(pos / ts.SR, 2)])
+            if ordem == len(falas) - 2:
+                cresce_de = pos / ts.SR  # último trecho da aula: a trilha começa a crescer
+            nome = els[seg].name if isinstance(seg, int) else "h2"
+            pausa = PAUSA_TITULO if nome in ("h2", "h3") else PAUSA_ITEM if nome in ("li", "tr") else PAUSA_TRECHO
+            frases = _frases(txt)
+            for j, frase in enumerate(frases):
+                w = dizer(frase)
+                fim = PAUSA_FRASE if j < len(frases) - 1 else pausa
+                falando.append((pos / ts.SR, (pos + len(w)) / ts.SR))
+                desde_respiro += len(w) / ts.SR
+                sil = np.zeros(int(fim * ts.SR))
+                if desde_respiro > 7 and not (ordem == len(falas) - 1 and j == len(frases) - 1):
+                    r = ts.respiro(0.32 + 0.08 * (len(falando) % 3) / 2, len(falando)) * ts._db(ts.VOZ_DB - 24)
+                    folga = int(.05 * ts.SR)
+                    sil[-len(r) - folga:-folga] += r
+                    desde_respiro = 0.0
+                partes += [w, sil]
+                pos += len(w) + len(sil)
+        partes.append(np.zeros(int(SAIDA * ts.SR)))
+        audio = ts.mixar(np.concatenate(partes), falando, cresce_de, musica)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(ts.SR), "-ac", "1", "-i", "-",
+                        "-codec:a", "libmp3lame", "-b:a", "96k", mpath], input=audio.astype(np.float32).tobytes(), check=True)
         with open(jpath, "w") as f:
-            json.dump({"hash": hash_, "voz": voz, "duracao": round(pos, 1), "trechos": tempos}, f)
-        print(f"gravada: {a['id']} ({pos/60:.1f} min)", flush=True)
+            json.dump({"hash": hash_, "voz": voz, "duracao": round(len(audio) / ts.SR, 1), "trechos": tempos}, f)
+        print(f"gravada: {a['id']} ({len(audio) / ts.SR / 60:.1f} min)", flush=True)
 
 
 if __name__ == "__main__":

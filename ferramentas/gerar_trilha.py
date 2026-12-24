@@ -65,8 +65,8 @@ def pagina_aula(i, a):
 <div class="player" data-nao-ler>
 <button id="ouvir" class="principal">▶ Ouvir com a Sarah</button>
 <button id="parar">⏹ Parar</button>
-<select id="velocidade" aria-label="Velocidade"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select>
-<span class="estado" id="estado">A Sarah lê a aula com você e marca o trecho na tela. Dois cliques num trecho pulam o áudio para ele.</span>
+<select id="velocidade" aria-label="Velocidade"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select>
+<span class="estado" id="estado">A Sarah lê a aula com você e marca o trecho na tela. Dois cliques num trecho pulam o áudio para ele. Voz gerada por computador.</span>
 <audio id="sarah" preload="none" src="../audio/sarah/{a['id']}.mp3"></audio>
 {audios}
 </div>
