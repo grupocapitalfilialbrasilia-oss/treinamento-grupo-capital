@@ -26,7 +26,7 @@
 
   var trechos = [];   // [[seg, inicio em segundos], ...]
   var atual = -1;
-  var MSG = 'A Sarah lê a aula com você e marca o trecho na tela. Dois cliques num trecho pulam o áudio para ele.';
+  var MSG = 'A Sarah lê a aula com você e marca o trecho na tela. Dois cliques num trecho pulam o áudio para ele. Voz gerada por computador.';
 
   fetch(audio.getAttribute('src').replace(/\.mp3$/, '.json'))
     .then(function (r) { return r.ok ? r.json() : null; })
