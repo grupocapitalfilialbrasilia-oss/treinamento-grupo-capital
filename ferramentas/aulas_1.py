@@ -73,7 +73,7 @@ dict(
 <tr><td>1</td><td>Boas-vindas e Fundamentos do consórcio (aulas 1 a 3)</td></tr>
 <tr><td>2</td><td>Cálculos na calculadora (aulas 4 a 8)</td></tr>
 <tr><td>3</td><td>Método comercial (aulas 9 a 12)</td></tr>
-<tr><td>4</td><td>Atendimento na prática e avaliação final (aulas 13 a 15)</td></tr></table>
+<tr><td>4</td><td>Atendimento na prática e avaliação final (aulas 13 a 17)</td></tr></table>
 <p>No primeiro dia, peça à liderança os materiais internos: contratos, cartilhas, planilha do Plano Investidor, flyers e scripts de WhatsApp. Anote dúvidas e sugestões desde o primeiro dia; elas vão para a avaliação final.</p></section>
 """),
 
