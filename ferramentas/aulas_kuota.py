@@ -14,7 +14,7 @@ def links(aula, minutos, tela, rotulo):
 
 AULAS_KUOTA = [
 dict(
- id="kuota-atender", etapa=5, slug="14-kuota-na-pratica-atender", titulo="Kuota na prática 1: atender sem perder ninguém",
+ id="kuota-atender", etapa=5, slug="14-kuota-na-pratica-atender", titulo="Kuota na prática: atender sem perder ninguém",
  resumo="Cinco telas para o dia a dia: funil, próxima ação, pausa e perda, conversas do WhatsApp e mensagens prontas.",
  tempo="18 min de Academia + prática",
  objetivos=["Ler o funil e saber quem atender primeiro.",
@@ -91,7 +91,7 @@ dict(
 """),
 
 dict(
- id="kuota-fechar", etapa=5, slug="15-kuota-na-pratica-fechar", titulo="Kuota na prática 2: simular, contratar e registrar a venda",
+ id="kuota-fechar", etapa=5, slug="15-kuota-na-pratica-fechar", titulo="Kuota na prática: simular, contratar e registrar a venda",
  resumo="Quatro telas para a hora de fechar: dois simuladores, a ficha que o cliente preenche e o registro da venda.",
  tempo="20 min de Academia + prática",
  objetivos=["Repetir no simulador as contas que você já faz na calculadora.",
