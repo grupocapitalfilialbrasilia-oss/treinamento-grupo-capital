@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Treinamento Método QR · Grupo Capital DF</title>
+<link rel="stylesheet" href="../assets/aula.css">
+<style>
+ .hero { background:var(--azul); color:#fff; }
+ .hero .in { max-width:860px; margin:0 auto; padding:36px 20px 28px; }
+ .hero h1 { color:#fff; margin:0 0 6px; }
+ .hero p { margin:0; opacity:.9; }
+ .prog { background:#fff; border:1px solid var(--borda); border-radius:14px; padding:18px 20px; margin:-22px 0 24px; position:relative; box-shadow:0 6px 20px rgba(30,79,143,.10); }
+ .prog .linha { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+ .prog .pct { font-size:28px; font-weight:800; color:var(--azul); }
+ .barra { height:10px; background:#e8edf5; border-radius:99px; overflow:hidden; margin:10px 0; }
+ .barra span { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--azul),var(--verde)); transition:width .4s; }
+ .continuar { display:inline-block; background:var(--verde); color:#fff; font-weight:700; text-decoration:none; padding:10px 16px; border-radius:10px; margin-top:6px; }
+ .etp { margin:30px 0 10px; display:flex; gap:14px; align-items:flex-start; }
+ .etp .num { flex:none; width:40px; height:40px; border-radius:50%; background:var(--azul); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; }
+ .etp.ok .num { background:var(--verde); }
+ .etp h2 { margin:0; }
+ .etp small { color:var(--suave); }
+ .lista { display:grid; gap:10px; margin-left:54px; }
+ .aula { display:flex; gap:12px; align-items:center; background:#fff; border:1px solid var(--borda); border-radius:12px; padding:12px 14px; text-decoration:none; color:inherit; }
+ .aula:hover { border-color:var(--azul); }
+ .aula .n { flex:none; width:30px; height:30px; border-radius:8px; background:var(--azul-claro); color:var(--azul); font-weight:700; display:flex; align-items:center; justify-content:center; }
+ .aula.feita .n { background:var(--verde); color:#fff; }
+ .aula b { display:block; }
+ .aula span.r { color:var(--suave); font-size:14px; }
+ .aula .t { margin-left:auto; font-size:12px; color:var(--suave); white-space:nowrap; }
+ .simuladores h2 { margin:0 0 10px; }
+ .simuladores .lista { margin-left:0; }
+ .dica { font-size:14px; color:var(--suave); margin-top:30px; }
+ @media (max-width:600px) { .lista { margin-left:0; } .aula .t { display:none; } }
+</style></head>
+<body>
+<header class="hero"><div class="in">
+<h1>Treinamento Método QR no consórcio</h1>
+<p>Grupo Capital DF · treinamento à parte, depois da trilha do corretor. O método da Universidade QR traduzido para a venda de cartas de consórcio, em 9 aulas. Em toda aula, a Sarah lê o conteúdo com você enquanto o trecho fica marcado na tela.</p>
+</div></header>
+<main>
+<section class="prog" aria-live="polite">
+<div class="linha"><strong>Seu progresso</strong><span class="pct" id="pct">0%</span></div>
+<div class="barra"><span id="barra"></span></div>
+<div id="frase"></div>
+<a class="continuar" id="continuar" href="#">Começar o treinamento →</a>
+</section>
+<div id="trilha"></div>
+<p class="dica">Seu progresso fica salvo neste navegador. Marque “Concluí esta aula” no fim de cada aula. Leia na ordem: cada aula usa o que veio antes. A <a href="../aulas/10-metodo-qr.html">aula 10 da trilha</a> é a introdução; aqui o método vai a fundo. <a href="../index.html">Abrir a trilha do corretor</a>.</p>
+</main>
+<script>
+const AULAS_QR = [{"id": "qr-01-metodo", "n": 1, "titulo": "O Método QR e as regras da casa", "resumo": "O que o método busca, por que ele funciona no consórcio e as regras do Grupo Capital DF que nenhuma técnica substitui.", "tempo": "10 min", "etapa": 1, "href": "aulas/01-o-metodo-e-as-regras.html"}, {"id": "qr-02-funil", "n": 2, "titulo": "O funil de seis etapas e a próxima etapa", "resumo": "Cada etapa é um fechamento. O foco é sempre levar o cliente para a etapa seguinte, no mesmo dia sempre que possível.", "tempo": "10 min", "etapa": 1, "href": "aulas/02-funil-e-proxima-etapa.html"}, {"id": "qr-03-mentalidade", "n": 3, "titulo": "Mentalidade e os conceitos do QR", "resumo": "Os conceitos que mudam a postura no atendimento: ser interessante, ouvir de verdade, usar as palavras do cliente e achar a segunda verdade.", "tempo": "12 min", "etapa": 1, "href": "aulas/03-mentalidade-e-conceitos.html"}, {"id": "qr-04-abertura", "n": 4, "titulo": "A abertura: os primeiros segundos", "resumo": "Como abrir a ligação e a mensagem sem pedir licença, combinar o objetivo e ganhar o direito de perguntar.", "tempo": "12 min + role-play", "etapa": 2, "href": "aulas/04-abertura.html"}, {"id": "qr-05-diagnostico", "n": 5, "titulo": "O diagnóstico: SPIN, qualificação e a nota de zero a dez", "resumo": "As perguntas que levam do pedido à dor, a qualificação financeira e as perguntas que revelam o que trava a decisão.", "tempo": "15 min + role-play", "etapa": 2, "href": "aulas/05-diagnostico.html"}, {"id": "qr-06-apresentacao", "n": 6, "titulo": "A apresentação da carta: CVB e as seis motivações", "resumo": "Como apresentar a carta pelo benefício ligado ao porquê do cliente e falar com cada tipo de motivação.", "tempo": "12 min", "etapa": 2, "href": "aulas/06-apresentacao-da-carta.html"}, {"id": "qr-07-objecoes", "n": 7, "titulo": "Técnicas de conversa e objeções", "resumo": "As técnicas do QR para fazer o cliente falar mais e as respostas para as objeções mais comuns no consórcio.", "tempo": "15 min + role-play", "etapa": 2, "href": "aulas/07-tecnicas-e-objecoes.html"}, {"id": "qr-08-cadencia", "n": 8, "titulo": "Cadência, retomada e registro no Kuota", "resumo": "Por que cada contato precisa de um motivo novo, como retomar quem sumiu, como se despedir e como registrar tudo no Kuota.", "tempo": "15 min", "etapa": 3, "href": "aulas/08-cadencia-e-kuota.html"}, {"id": "qr-09-pos-venda", "n": 9, "titulo": "Pós-venda, indicação e avaliação final", "resumo": "Como transformar o cliente que comprou bem em indicação, e uma avaliação para conferir o que você aprendeu.", "tempo": "15 min", "etapa": 3, "href": "aulas/09-pos-venda-e-avaliacao.html"}];
+const ETAPAS_QR = [{"n": 1, "nome": "Fundamentos do método", "semana": "Parte 1", "desc": "O que é o Método QR, as regras da casa, o funil e a mentalidade do atendimento."}, {"n": 2, "nome": "A conversa", "semana": "Parte 2", "desc": "Abertura, diagnóstico, apresentação da carta e objeções."}, {"n": 3, "nome": "Depois da conversa", "semana": "Parte 3", "desc": "Cadência, retomada, registro no Kuota, pós-venda e avaliação."}];
+const CHAVE = 'gc-treinamentos-feitos';
+const feitos = (() => { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { return {}; } })();
+const trilha = document.getElementById('trilha');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+for (const et of ETAPAS_QR) {
+  const aulas = AULAS_QR.filter(a => a.etapa === et.n);
+  const ok = aulas.every(a => feitos[a.id]);
+  const sec = document.createElement('section');
+  sec.innerHTML = `<div class="etp ${ok ? 'ok' : ''}"><div class="num">${ok ? '✓' : et.n}</div><div><h2>${esc(et.nome)}</h2><small>${esc(et.semana)} · ${esc(et.desc)}</small></div></div>` +
+    '<div class="lista">' + aulas.map(a => `<a class="aula ${feitos[a.id] ? 'feita' : ''}" href="${a.href}"><span class="n">${feitos[a.id] ? '✓' : a.n}</span><span><b>${esc(a.titulo)}</b><span class="r">${esc(a.resumo)}</span></span><span class="t">${esc(a.tempo)}</span></a>`).join('') + '</div>';
+  trilha.appendChild(sec);
+}
+const n = AULAS_QR.filter(a => feitos[a.id]).length, total = AULAS_QR.length, pct = Math.round(n / total * 100);
+document.getElementById('pct').textContent = pct + '%';
+document.getElementById('barra').style.width = pct + '%';
+const prox = AULAS_QR.find(a => !feitos[a.id]);
+const btn = document.getElementById('continuar');
+let frase;
+if (n === 0) frase = 'Comece pela aula 1. Uma aula por dia, com o role-play em dupla, e em duas semanas o método vira hábito.';
+else if (n === total) frase = 'Parabéns, você concluiu o treinamento! Volte às aulas de diagnóstico e objeções sempre que precisar.';
+else frase = `${n} de ${total} aulas concluídas. Faltam ${total - n}. Continue de onde parou.`;
+document.getElementById('frase').textContent = frase;
+if (prox) { btn.href = prox.href; btn.textContent = (n ? 'Continuar: ' : 'Começar: ') + 'Aula ' + prox.n + ' · ' + prox.titulo + ' →'; }
+else { btn.style.display = 'none'; }
+</script>
+</body></html>
