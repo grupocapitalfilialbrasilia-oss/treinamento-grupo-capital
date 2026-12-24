@@ -14,7 +14,7 @@ ETAPAS = {
     2: ("Fundamentos do consórcio", "Semana 1", "Como o consórcio funciona e as regras de cada administradora."),
     3: ("Cálculos na calculadora", "Semana 2", "Parcela, lance, custo da carta e alavancagem, na calculadora comum e na HP 12C."),
     4: ("Método comercial", "Semana 3", "A conversa consultiva, as perguntas do Método QR, a escolha do caminho e as objeções."),
-    5: ("Atendimento na prática", "Semana 4", "Rotina, Kuota, cadências, scripts e avaliação final."),
+    5: ("Atendimento na prática", "Semana 4", "Rotina, Kuota na prática, cadências, scripts e avaliação final."),
 }
 # Simuladores que o corretor abre direto da página inicial, sem entrar numa aula.
 SIMULADORES = [

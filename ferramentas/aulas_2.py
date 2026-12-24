@@ -1,4 +1,6 @@
 # Conteúdo das aulas, etapas 4 e 5.
+from aulas_kuota import AULAS_KUOTA
+
 AULAS_2 = [
 dict(
  id="metodo-capital", etapa=4, slug="09-metodo-capital", titulo="Método CAPITAL: a conversa consultiva",
@@ -252,8 +254,10 @@ dict(
 <p>As conversões são hipóteses de planejamento, recalibradas pelo gestor depois de dez dias úteis. Mantenha até dez oportunidades prioritárias, escolhidas pela aderência e pelo avanço real, não só pelo valor.</p></section>
 """),
 
+*AULAS_KUOTA,
+
 dict(
- id="cadencias-scripts", etapa=5, slug="14-cadencias-e-scripts", titulo="Cadências e scripts de WhatsApp",
+ id="cadencias-scripts", etapa=5, slug="16-cadencias-e-scripts", titulo="Cadências e scripts de WhatsApp",
  resumo="O que mandar em cada dia para lead novo, base antiga, atendimento travado e quem não atende.",
  tempo="20 min",
  objetivos=["Seguir a cadência D0 a D+14 do lead novo.",
@@ -303,7 +307,7 @@ dict(
 """),
 
 dict(
- id="avaliacao", etapa=5, slug="15-avaliacao-final", titulo="Avaliação final",
+ id="avaliacao", etapa=5, slug="17-avaliacao-final", titulo="Avaliação final",
  resumo="Estudos de caso, quiz, as 25 perguntas e o resumo de 5 minutos que fecham sua integração.",
  tempo="60 min",
  objetivos=["Resolver dois estudos de caso com cálculo.",
@@ -332,7 +336,10 @@ dict(
 <details><summary>5. Quem aprova a transferência de cota?</summary><p>A administradora.</p></details>
 <details><summary>6. O que validar antes de usar FGTS?</summary><p>Finalidade, elegibilidade, modalidade e regras vigentes da administradora.</p></details>
 <details><summary>7. Qual taxa usar para comparar com financiamento?</summary><p>A taxa efetiva (HP 12C), não a média simples.</p></details>
-<details><summary>8. O que fazer depois de cada contato com o cliente?</summary><p>Registrar a anotação no Kuota e criar a próxima atividade.</p></details></section>
+<details><summary>8. O que fazer depois de cada contato com o cliente?</summary><p>Registrar a anotação no Kuota e criar a próxima atividade.</p></details>
+<details><summary>9. Cliente pediu para falar só daqui a dois meses. O que você faz no Kuota?</summary><p>Pausa o lead, com a data de retomada e o motivo. Não marca perda.</p></details>
+<details><summary>10. O que falta conferir quando a ficha de contratação aparece como preenchida?</summary><p>Se os dados batem com o documento e se as fotos estão legíveis.</p></details>
+<details><summary>11. O que acontece com a comissão de uma venda registrada sem vendedor?</summary><p>Ela não é gerada. Selecione o seu nome antes de registrar.</p></details></section>
 
 <section class="bloco"><h2>Entrega final</h2>
 <ol><li>Escreva no mínimo 25 perguntas sobre os produtos, com as respostas.</li>
