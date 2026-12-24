@@ -5,10 +5,9 @@ Dois usos:
     que a Sarah lê, para o player destacar o trecho na tela durante o áudio.
   - python3 ferramentas/narracao.py <repo> [id ...]: grava os MP3 em audio/sarah/<id>.mp3
     e os tempos de cada trecho em audio/sarah/<id>.json. Só regrava a aula cujo texto mudou.
-    Precisa de: pip install supertonic num2words beautifulsoup4 numpy, e ffmpeg. O modelo é baixado
-    do Hugging Face na primeira vez (se a rede bloquear, tente com HF_HUB_DISABLE_XET=1).
-Voz: F3 do Supertonic 3 (feminina grave, licença OpenRAIL-M, que pede avisar que a voz é gerada por
-computador: o aviso está no player). Respiração, pausas e trilha sonora: ver trilha_sonora.py.
+    Precisa de: pip install num2words beautifulsoup4 numpy, ffmpeg e o que voz_sarah.py pede.
+Voz: ver voz_sarah.py (português do Brasil). Respiração, pausas e trilha sonora: ver trilha_sonora.py.
+O player avisa que a voz é gerada por computador; mantenha o aviso.
 """
 import hashlib, json, os, re, subprocess, sys
 
@@ -217,21 +216,10 @@ def _encerramento(n, total):
     return f"Fim da aula {_n2w(n)}. Quando terminar de estudar, marque concluí esta aula, lá no fim da página. Aqui é a Sarah, do Grupo Capital dê efe. Te espero na próxima!"
 
 
-DEZENAS = "vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa"
-UNIDADES = "uma?|dois|duas|três|quatro|cinco|seis|sete|oito|nove"
-
-
-def _ligar_numeros(t):
-    """Une dezena e unidade: sem o hífen, a voz F3 lê "vinte e dois" como "vinte" e "dois" separados."""
-    t = re.sub(rf"\b({DEZENAS}) e ({UNIDADES})\b", lambda m: m.group(1).replace("vinte", "vinti") + "-e-" + m.group(2), t)
-    t = re.sub(r"\b(\w*centos) e dez\b", r"\1-i-dez", t)
-    return re.sub(rf"^({UNIDADES}|dez)\. ", r"\1: ", t)  # títulos numerados
-
-
-VERSAO = 3          # aumente para regravar tudo depois de mudar voz, pausas ou mixagem
-VELOCIDADE = 0.92
+VERSAO = 6          # aumente para regravar tudo depois de mudar voz, pausas ou mixagem
+VELOCIDADE = 1.0
 ENTRADA, SAIDA = 2.2, 4.5            # segundos só de música no começo e no fim
-PAUSA_FRASE, PAUSA_ITEM, PAUSA_TRECHO, PAUSA_TITULO = 0.6, 0.6, 0.9, 1.1
+PAUSA_FRASE, PAUSA_ITEM, PAUSA_TRECHO, PAUSA_TITULO = 0.4, 0.45, 0.65, 0.85
 
 
 def _frases(txt):
@@ -247,26 +235,25 @@ def _frases(txt):
 
 def gravar(repo, ids=None):
     import numpy as np
-    from supertonic import TTS
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from aulas_1 import AULAS_1
     from aulas_2 import AULAS_2
     from extras import EXTRAS
     import trilha_sonora as ts
+    from voz_sarah import Voz
     aulas = AULAS_1 + AULAS_2
     total = len(aulas)
     aulas = aulas + EXTRAS
-    voz = os.environ.get("SARAH_VOZ", "F3")
+    voz = "sarah-br"
     vel = float(os.environ.get("SARAH_VELOCIDADE", str(VELOCIDADE)))
-    tts = estilo = musica = None
+    tts = musica = None
     destino = os.path.join(repo, "audio", "sarah")
     os.makedirs(destino, exist_ok=True)
 
     def dizer(frase):
-        w, _ = tts.synthesize(_ligar_numeros(frase), voice_style=estilo, lang="pt", speed=vel, total_steps=8)
-        w = np.asarray(w, dtype=np.float64).squeeze()
-        alto = np.flatnonzero(np.abs(w) > np.abs(w).max() * 0.015)
-        w = w[max(0, alto[0] - int(.04 * ts.SR)):alto[-1] + int(.08 * ts.SR)]
+        w = tts.dizer(frase, ts.SR)
+        alto = np.flatnonzero(np.abs(w) > np.abs(w).max() * 0.006)
+        w = w[max(0, alto[0] - int(.07 * ts.SR)):alto[-1] + int(.1 * ts.SR)]
         borda = int(.02 * ts.SR)
         w[:borda] *= np.linspace(0, 1, borda)
         w[-borda:] *= np.linspace(1, 0, borda)
@@ -291,8 +278,7 @@ def gravar(repo, ids=None):
                 if json.load(f).get("hash") == hash_:
                     print("sem mudança:", a["id"]); continue
         if tts is None:
-            tts = TTS(intra_op_num_threads=int(os.environ.get("SARAH_THREADS", "0")) or None)
-            estilo, musica = tts.get_voice_style(voz), ts.camadas()
+            tts, musica = Voz(vel, int(os.environ.get("SARAH_THREADS", "0"))), ts.camadas()
         partes, tempos, falando, pos = [np.zeros(int(ENTRADA * ts.SR))], [], [], int(ENTRADA * ts.SR)
         cresce_de, desde_respiro = 0, 0.0
         for ordem, (seg, txt) in enumerate(falas):
@@ -310,8 +296,8 @@ def gravar(repo, ids=None):
                 desde_respiro += len(w) / ts.SR
                 sil = np.zeros(int(fim * ts.SR))
                 if desde_respiro > 7 and not (ordem == len(falas) - 1 and j == len(frases) - 1):
-                    r = ts.respiro(0.32 + 0.08 * (len(falando) % 3) / 2, len(falando)) * ts._db(ts.VOZ_DB - 24)
-                    folga = int(.05 * ts.SR)
+                    r = ts.respiro(min(0.32 + 0.08 * (len(falando) % 3) / 2, fim - 0.12), len(falando)) * ts._db(ts.VOZ_DB - 24)
+                    folga = int(.09 * ts.SR)
                     sil[-len(r) - folga:-folga] += r
                     desde_respiro = 0.0
                 partes += [w, sil]
