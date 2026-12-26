@@ -1,6 +1,9 @@
 # Conteúdo do treinamento "Gestor do ecossistema" (capacitação imobiliária para gestores, em gestores/).
 # Base: material próprio do Grupo Capital DF (trilha do corretor, Método QR adaptado, Manual das administradoras)
 # e as leis citadas em cada aula. Programas de terceiros serviram só como referência de temas.
+# Dias 6 e 21 a 25: o quadro do funil por etapa, a meta de trás para frente e os sinais da base vêm do material aberto
+# de Thiago Reis (Growth Machine), reescritos para o consórcio. Ficou de fora o que não serve à nossa base: prospecção
+# fria em volume, urgência no fim do mês e números de resultado divulgados pela própria empresa.
 # Para mudar uma aula: edite aqui e rode `python3 ferramentas/gerar_gestores.py .` e
 # `python3 ferramentas/narracao.py . --gestores` (só regrava o que mudou).
 # "relembre" é a pergunta sobre esta aula que aparece no começo da aula seguinte.
@@ -18,6 +21,7 @@ L8245 = ("Lei 8.245/1991 (Lei do Inquilinato)", "https://www.planalto.gov.br/cci
 L4591 = ("Lei 4.591/1964 (incorporações)", "https://www.planalto.gov.br/ccivil_03/leis/L4591.htm")
 LGPD = ("Lei 13.709/2018 (LGPD)", "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709.htm")
 CDC = ("Lei 8.078/1990 (Código de Defesa do Consumidor)", "https://www.planalto.gov.br/ccivil_03/leis/L8078compilado.htm")
+CANVAS = ("Vídeo de referência: Sales Model Canvas, de Thiago Reis", "https://www.youtube.com/watch?v=t7RQ9Y4t5nM")
 MANUAL = ("Manual das administradoras", "../../manual-das-administradoras.html")
 
 AULAS_GESTORES = [
@@ -124,9 +128,10 @@ dict(id="ge-06", semana=2, slug="06-dois-clientes-por-contrato", titulo="Cada co
 <li><b>Família crescendo ou mudança de emprego.</b> O imóvel atual deixou de servir.</li>
 <li><b>Proprietário que recebeu bem o ano todo.</b> Está satisfeito e pode querer repetir.</li>
 <li><b>Proprietário cansado.</b> Pode querer vender, e isso é uma captação.</li></ul>
+<p>Sinal tem validade. Fale nas primeiras semanas, enquanto o assunto está na cabeça do cliente. Quem mostra dois sinais ao mesmo tempo vai para o começo da fila.</p>
 <p class="regra">Quem está com um problema aberto conosco não recebe oferta. Primeiro resolva. Oferta em cima de reclamação queima a base.</p></section>""",
  acao="Peça ao setor de locação a lista dos contratos que vencem ou reajustam nos próximos 60 dias. Só a quantidade já basta por hoje.",
- relembre=("Quais sinais mostram que um inquilino pode estar pronto para conversar?", "O mês do reajuste e o contrato perto do fim. Também valem família crescendo e mudança de emprego.")),
+ relembre=("Quais sinais mostram que um inquilino pode estar pronto para conversar?", "O mês do reajuste e o contrato perto do fim. Também valem família crescendo e mudança de emprego. Dois sinais juntos têm prioridade.")),
 
 dict(id="ge-07", semana=2, slug="07-inquilino-a-conta-honesta", titulo="Inquilino: a conta honesta do aluguel e da parcela",
  resumo="Enquanto a carta não sai, ele paga as duas coisas. Diga isso primeiro.",
@@ -424,8 +429,8 @@ dict(id="ge-20", semana=4, slug="20-pratica-reuniao-construtora", titulo="Práti
  relembre=("Qual é o tamanho certo da primeira proposta para uma construtora?", "Um teste pequeno: poucas unidades prontas, por 60 dias, com números para comparar no final.")),
 
 # ---------------------------------------------------------------- semana 5
-dict(id="ge-21", semana=5, slug="21-um-funil-so", titulo="Um funil só, com origem marcada",
- resumo="Sem saber de onde o cliente veio, você não sabe qual porta funciona.",
+dict(id="ge-21", semana=5, slug="21-um-funil-so", titulo="Um funil só, com origem e prazo",
+ resumo="Saiba de onde o cliente veio, onde ele está e há quanto tempo está parado.",
  html="""
 <section class="bloco"><h2>Todo mundo no mesmo quadro</h2>
 <p>Planilha da locação, caderno do corretor e Kuota do consultor são três versões do mesmo cliente. O cliente que tem interesse em consórcio entra no Kuota, com responsável, etapa e próxima atividade.</p></section>
@@ -438,12 +443,23 @@ dict(id="ge-21", semana=5, slug="21-um-funil-so", titulo="Um funil só, com orig
 <tr><td>Campanha</td><td>Veio de anúncio, com o nome da campanha</td></tr>
 <tr><td>Construtora</td><td>Veio de parceria, com o nome da empresa</td></tr>
 <tr><td>Indicação</td><td>Com o nome de quem indicou</td></tr></table></section>
+<section class="bloco"><h2>O quadro do funil</h2>
+<p>Para cada etapa, combine com a equipe o que confirmar, quanto tempo o cliente pode ficar ali e por que se perde. Os prazos abaixo seguem as cadências da trilha do corretor. São um ponto de partida para vocês ajustarem.</p>
+<table><tr><th>Etapa no Kuota</th><th>Só avança quando</th><th>Prazo máximo</th><th>Perda mais comum</th></tr>
+<tr><td>Lead e primeiro contato</td><td>Houve conversa e ele contou o objetivo</td><td>14 dias, a cadência inteira</td><td>Sem contato após a cadência</td></tr>
+<tr><td>Diagnóstico</td><td>Crédito, parcela, recursos, prazo e quem decide estão anotados</td><td>9 dias</td><td>A parcela não cabe, mesmo com ajuste</td></tr>
+<tr><td>Reunião</td><td>Ele entendeu os custos e as condições</td><td>Até a data marcada</td><td>Desistiu do projeto</td></tr>
+<tr><td>Proposta</td><td>O contrato foi formalizado e o primeiro pagamento, confirmado</td><td>9 dias</td><td>Escolheu um concorrente</td></tr></table>
+<p>Quem adiou com data não é perda. Pause no Kuota e retome no dia combinado.</p>
+<p class="regra">Prazo vencido pede uma decisão: marcar o próximo passo, pausar com data ou encerrar com o motivo real. Nunca pressão nem falsa urgência.</p></section>
 <section class="bloco"><h2>A passagem de bastão em quatro linhas</h2>
 <p class="fala">“Origem: base inquilino. Quer: comprar em Taguatinga em até dois anos. Já falamos: aluguel mais parcela durante a espera. Próximo passo: consultor liga hoje às 16h.”</p>
 <p>O teste é o do Método QR: outra pessoa lê a anotação e continua o atendimento sem perguntar nada.</p>
 <p class="regra">Bastão só foi passado quando o outro confirmou que pegou. Até lá, o cliente ainda é seu.</p></section>""",
- acao="Abra dez leads ativos no Kuota e confira quantos têm origem escrita. Complete os que você souber.",
- relembre=("Quando a passagem de bastão está realmente feita?", "Quando o colega confirma que assumiu. Até lá, o cliente continua com quem passou.")),
+ material=("Montar o quadro do funil da equipe", "../ferramentas.html#quadro"),
+ acao="Abra dez leads ativos no Kuota. Confira quantos têm origem escrita e quantos já passaram do prazo da etapa. Resolva o mais antigo.",
+ relembre=("Quando a passagem de bastão está realmente feita?", "Quando o colega confirma que assumiu. Até lá, o cliente continua com quem passou."),
+ fonte=[CANVAS]),
 
 dict(id="ge-22", semana=5, slug="22-o-painel-do-gestor", titulo="O painel do gestor: poucos números, toda semana",
  resumo="Sete números bastam para saber onde o ecossistema trava.",
@@ -457,19 +473,24 @@ dict(id="ge-22", semana=5, slug="22-o-painel-do-gestor", titulo="O painel do ges
 <tr><td>5. Cotas vendidas e crédito</td><td>O resultado</td></tr>
 <tr><td>6. Imóveis captados que aceitam carta</td><td>Se há destino para o crédito</td></tr>
 <tr><td>7. Encontros entre carta e imóvel</td><td>Se as duas equipes conversam</td></tr></table></section>
-<section class="bloco"><h2>Leia a passagem, não só o total</h2>
-<div class="calc"><div class="titulo">Exemplo com as hipóteses da trilha do corretor</div><ol>
-<li>200 contatos, com 20% de conversa = <span class="res">40 conversas</span></li>
-<li>50% chegam ao diagnóstico = <span class="res">20 diagnósticos</span></li>
-<li>50% marcam reunião = <span class="res">10 reuniões</span></li>
-<li>50% recebem a estratégia = <span class="res">5 propostas</span></li>
-<li>Uma venda em cada 5 propostas = <span class="res">uma cota</span></li></ol></div>
-<p>São hipóteses de planejamento, e a última linha é só um exemplo. Depois de quatro semanas, troque tudo pelos números da sua equipe.</p>
-<p>Se há muita conversa e pouca análise marcada, treine a abordagem. Se há muita proposta e pouca venda, treine o diagnóstico. Aumentar contatos sem olhar a passagem só cansa a equipe.</p>
+<section class="bloco"><h2>A meta de trás para frente</h2>
+<p>Comece pela venda e volte etapa por etapa. Assim a equipe recebe uma meta de avanço, que ela controla, e não só um valor no fim do mês.</p>
+<div class="calc"><div class="titulo">Exemplo: meta de 4 cotas no mês, com as hipóteses da trilha do corretor</div><ol>
+<li>Uma venda em cada 5 propostas: 4 × 5 = <span class="res">20 propostas</span></li>
+<li>50% das reuniões viram proposta: 20 ÷ 0,5 = <span class="res">40 reuniões</span></li>
+<li>50% dos diagnósticos viram reunião: 40 ÷ 0,5 = <span class="res">80 diagnósticos</span></li>
+<li>50% das conversas viram diagnóstico: 80 ÷ 0,5 = <span class="res">160 conversas</span></li>
+<li>20% dos contatos viram conversa: 160 ÷ 0,2 = <span class="res">800 contatos</span></li></ol></div>
+<p>São hipóteses de planejamento, e o fechamento é só um exemplo. Depois de quatro semanas, troque tudo pelos números da sua equipe.</p></section>
+<section class="bloco"><h2>Melhore a passagem antes de aumentar o volume</h2>
+<p>Se a equipe passar de uma venda em cada 5 propostas para uma em cada 4, as mesmas 4 cotas pedem 640 contatos, e não 800. São 160 contatos a menos, só com um diagnóstico melhor.</p>
+<p>Isso pesa ainda mais na base de aluguéis. Ela é limitada, e contato sem motivo desgasta quem já confia em nós.</p>
+<p>Se há muita conversa e pouca análise marcada, treine a abordagem. Se há muita proposta e pouca venda, treine o diagnóstico.</p>
 <p class="regra">Resultado se comemora. Atividade se cobra. Passagem se treina.</p></section>""",
- material=("Abrir a calculadora de potencial", "../ferramentas.html#potencial"),
- acao="Preencha a calculadora com os números que você tem. Descubra qual passagem, se melhorasse um pouco, mudaria mais o resultado.",
- relembre=("Muita conversa e pouca análise marcada: o que treinar?", "A abordagem. O problema está na passagem da conversa para o agendamento, e não na quantidade de contatos.")),
+ material=("Calcular a meta de trás para frente", "../ferramentas.html#meta"),
+ acao="Coloque a meta do mês na calculadora, com os números que você tem. Escolha uma passagem para a equipe melhorar primeiro.",
+ relembre=("Muita conversa e pouca análise marcada: o que treinar?", "A abordagem. O problema está na passagem da conversa para o agendamento, e não na quantidade de contatos."),
+ fonte=[CANVAS]),
 
 dict(id="ge-23", semana=5, slug="23-rituais-da-semana", titulo="Os rituais que fazem a rotina andar",
  resumo="Dez minutos por dia, vinte por semana e uma hora por mês.",
@@ -480,13 +501,14 @@ dict(id="ge-23", semana=5, slug="23-rituais-da-semana", titulo="Os rituais que f
 <tr><td>Todo dia, 8h15</td><td>Seu estudo de 10 minutos</td><td>Uma ação para fazer hoje</td></tr>
 <tr><td>Todo dia, 8h30</td><td>Abertura com a equipe</td><td>Três prioridades, uma delas da base ou dos imóveis</td></tr>
 <tr><td>Quarta</td><td>Mesa de encontros, 20 min</td><td>Até cinco encontros com dono e data</td></tr>
-<tr><td>Sexta</td><td>Painel da semana, 15 min</td><td>Uma passagem para melhorar</td></tr>
+<tr><td>Sexta</td><td>Painel da semana, 15 min</td><td>Clientes parados resolvidos e uma passagem para melhorar</td></tr>
 <tr><td>Todo mês</td><td>Revisão com a direção, uma hora</td><td>O que continua, o que para e o que começa</td></tr></table></section>
 <section class="bloco"><h2>Como não deixar morrer</h2>
 <ul><li><b>Hora fixa.</b> Ritual que muda de hora toda semana some em um mês.</li>
 <li><b>Começa sem quem atrasou.</b> E termina no horário.</li>
 <li><b>Termina com nome e data.</b> Sem isso foi só conversa.</li>
 <li><b>Tem substituto.</b> Se você faltar, alguém conduz.</li></ul>
+<p>Na sexta, termine com uma pergunta para a equipe: “O que podemos melhorar um pouco na semana que vem?” Escolham uma mudança pequena, testem com uma pessoa e só depois passem para todos.</p>
 <p class="regra">Se precisar cortar, corte a pauta. Nunca o ritual.</p></section>""",
  material=("Abrir as pautas prontas", "../ferramentas.html#rituais"),
  acao="Coloque os cinco rituais na sua agenda agora, com repetição. Escreva quem é o seu substituto na mesa de encontros.",
@@ -518,7 +540,7 @@ dict(id="ge-25", semana=5, slug="25-plano-de-90-dias", titulo="Seu plano de 90 d
  html="""
 <section class="bloco"><h2>O plano</h2>
 <table><tr><th>Quando</th><th>Foco</th><th>Pronto quando</th></tr>
-<tr><td>Mês 1</td><td>Organizar a casa: origem marcada, lista da base e dados conferidos</td><td>Todo lead ativo tem origem, responsável e próxima atividade</td></tr>
+<tr><td>Mês 1</td><td>Organizar a casa: origem marcada, lista da base e quadro do funil</td><td>Todo lead ativo tem origem, responsável e próxima atividade, e nenhum passou do prazo sem decisão</td></tr>
 <tr><td>Mês 2</td><td>Ligar carta e imóvel: mesa de encontros toda semana</td><td>Quatro mesas feitas e o painel com os números reais</td></tr>
 <tr><td>Mês 3</td><td>Abrir a porta de fora: uma campanha ou uma construtora em teste</td><td>Teste avaliado com números e decisão de continuar ou parar</td></tr></table>
 <p>Comece pelo diagnóstico: repita as doze perguntas e compare com a nota do dia 5. Se outra porta estiver mais fraca, ajuste a ordem dos meses.</p></section>
@@ -529,6 +551,7 @@ dict(id="ge-25", semana=5, slug="25-plano-de-90-dias", titulo="Seu plano de 90 d
 <details><summary>O dono quer vender o imóvel alugado. Qual é o primeiro passo?</summary><p>Comunicar o inquilino por escrito, com todas as condições. Ele tem 30 dias para aceitar.</p></details>
 <details><summary>A construtora quer vender na planta para clientes com carta. O que você verifica?</summary><p>O registro da incorporação e a regra da administradora, que em geral pede outro imóvel em garantia. A Santander não aceita.</p></details>
 <details><summary>A equipe faz muitas propostas e vende pouco. Onde você age?</summary><p>No diagnóstico. A proposta está saindo antes de entender objetivo, prazo e recurso.</p></details>
+<details><summary>A meta é de 4 cotas e a equipe fecha uma em cada 5 propostas. Quantas propostas são necessárias?</summary><p>Vinte. Antes de pedir mais contatos, veja se dá para melhorar o diagnóstico: com uma venda em cada 4 propostas, bastam 16.</p></details>
 <details><summary>Como o ecossistema favorece o consórcio?</summary><p>Aluguéis, imóveis, campanhas e construtoras trazem pessoas com um objetivo de moradia ou patrimônio. O consórcio é o meio planejado de realizar, e cada compra abre novo aluguel, nova venda ou nova indicação.</p></details></section>
 <section class="bloco"><h2>Depois do dia 25</h2>
 <p>Os dez minutos continuam. Toda segunda, refaça uma aula ligada ao ponto fraco da semana. Nos outros dias, use o tempo para observar, treinar e olhar o painel.</p></section>""",

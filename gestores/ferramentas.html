@@ -8,7 +8,7 @@
 <main>
 <h1 class="nao-imprime">Ferramentas do gestor</h1>
 <p class="resumo nao-imprime">O que você preencher fica salvo só neste navegador.</p>
-<nav class="atalhos"><a href="#diagnostico">Diagnóstico</a><a href="#potencial">Potencial da base</a><a href="#rituais">Pautas</a><a href="#plano">Plano de 90 dias</a><a href="#caderno">Minhas anotações</a></nav>
+<nav class="atalhos"><a href="#diagnostico">Diagnóstico</a><a href="#potencial">Potencial da base</a><a href="#meta">Meta de trás para frente</a><a href="#quadro">Quadro do funil</a><a href="#rituais">Pautas</a><a href="#plano">Plano de 90 dias</a><a href="#caderno">Minhas anotações</a></nav>
 
 <section class="ferr" id="diagnostico"><h2>Diagnóstico das quatro portas</h2>
 <p>Responda pensando nas últimas quatro semanas. Use no dia 5 e de novo no dia 25.</p>
@@ -27,6 +27,21 @@
 <label>Crédito médio por cota (R$)<input type="number" inputmode="numeric" min="0" step="1000" id="p-credito" value="200000"></label>
 </div><div class="funil" id="funil" aria-live="polite"></div></div>
 <p class="ajuda">É uma estimativa para planejar esforço, e não uma previsão de venda.</p></section>
+
+<section class="ferr" id="meta"><h2>Meta de trás para frente</h2>
+<p>Comece pelas cotas que você quer vender. A conta usa os percentuais da <a href="#potencial">calculadora de potencial</a>. Se mudar lá, muda aqui.</p>
+<div class="caixa"><div class="campos">
+<label>Cotas no mês<input type="number" inputmode="numeric" min="0" id="m-cotas" value="4"></label>
+<label>Consultores na equipe<input type="number" inputmode="numeric" min="1" id="m-equipe" value="1"></label>
+<label>Dias úteis no mês<input type="number" inputmode="numeric" min="1" id="m-dias" value="20"></label>
+</div><div class="funil" id="avanco" aria-live="polite"></div></div>
+<p class="ajuda">É uma conta de planejamento, e não uma previsão de venda.</p></section>
+
+<section class="ferr" id="quadro"><h2>Quadro do funil da equipe</h2>
+<p>Já vem com a sugestão do dia 21. Ajuste com a equipe e confira os clientes parados toda sexta.</p>
+<div id="etapas"></div>
+<button class="abrir-material" type="button" data-copia="quadro">Copiar o quadro</button>
+<p class="ajuda">Prazo vencido pede uma decisão: próximo passo, pausa com data ou encerramento com o motivo real. Nunca pressão no cliente.</p></section>
 
 <section class="ferr" id="rituais"><h2>Pautas prontas</h2><div id="pautas"></div></section>
 
@@ -80,8 +95,43 @@ function potencial() {
   $('funil').innerHTML = '<br>' + linhas.map(l => `<div><span>${l[0]}</span><b>${num(l[1], 1)}</b></div>`).join('') +
     `<div class="total"><span>Crédito vendido</span><b>R$ ${num(x * v.credito, 0)}</b></div>`;
 }
-$('potencial').addEventListener('input', () => { salvar('gc-gestor-potencial', Object.fromEntries(CP.map(c => [c, $('p-' + c).value]))); potencial(); });
+$('potencial').addEventListener('input', () => { salvar('gc-gestor-potencial', Object.fromEntries(CP.map(c => [c, $('p-' + c).value]))); potencial(); avanco(); });
 potencial();
+
+// Meta de trás para frente: da venda até os contatos, arredondando para cima em cada etapa
+const CM = ['cotas', 'equipe', 'dias'], metaSalva = ler('gc-gestor-meta');
+CM.forEach(c => { if (metaSalva[c] !== undefined) $('m-' + c).value = metaSalva[c]; });
+const PASSAGENS = [['fecha', 'Propostas', 'da proposta para a venda'], ['proposta', 'Reuniões', 'da reunião para a proposta'], ['reuniao', 'Diagnósticos', 'do diagnóstico para a reunião'], ['diag', 'Conversas', 'da conversa para o diagnóstico'], ['conversa', 'Contatos', 'do contato para a conversa']];
+const acima = v => Math.ceil(v - 1e-9);
+function voltar(cotas, taxas) { let x = cotas; return PASSAGENS.map(([c]) => x = acima(x / (taxas[c] / 100))); }
+function avanco() {
+  const m = Object.fromEntries(CM.map(c => [c, Math.max(0, parseFloat($('m-' + c).value) || 0)]));
+  const taxas = Object.fromEntries(PASSAGENS.map(([c]) => [c, Math.min(100, Math.max(0, parseFloat($('p-' + c).value) || 0))]));
+  if (!m.cotas || !m.equipe || !m.dias || PASSAGENS.some(([c]) => !taxas[c])) { $('avanco').innerHTML = '<p>Preencha todos os campos com valores acima de zero, aqui e na calculadora de potencial.</p>'; return; }
+  const n = voltar(m.cotas, taxas), contatos = n[4];
+  const ganhos = PASSAGENS.filter(([c]) => taxas[c] < 100).map(([c, , nome]) => [nome, voltar(m.cotas, { ...taxas, [c]: Math.min(100, taxas[c] + 5) })[4]]);
+  const melhor = Math.min(...ganhos.map(g => g[1])), quais = ganhos.filter(g => g[1] === melhor).map(g => g[0]);
+  $('avanco').innerHTML = '<br>' + [['Cotas vendidas', m.cotas], ...PASSAGENS.map((p, i) => [p[1], n[i]])].map(l => `<div><span>${l[0]}</span><b>${num(l[1], 0)}</b></div>`).join('') +
+    `<div class="total"><span>Contatos por consultor, por dia</span><b>${num(acima(contatos / m.equipe / m.dias), 0)}</b></div>` +
+    (melhor < contatos ? `<p><b>Antes de aumentar o volume:</b> com 5 pontos a mais na passagem ${quais.join(' ou ')}, a mesma meta pede ${num(melhor, 0)} contatos, e não ${num(contatos, 0)}.</p>` : '');
+}
+$('meta').addEventListener('input', () => { salvar('gc-gestor-meta', Object.fromEntries(CM.map(c => [c, $('m-' + c).value]))); avanco(); });
+avanco();
+
+// Quadro do funil
+const ETAPAS = [['Lead e primeiro contato', 'Houve conversa e ele contou o objetivo', '14 dias, a cadência inteira', 'Sem contato após a cadência'],
+  ['Diagnóstico', 'Crédito, parcela, recursos, prazo e quem decide estão anotados', '9 dias', 'A parcela não cabe, mesmo com ajuste'],
+  ['Reunião', 'Ele entendeu os custos e as condições', 'Até a data marcada', 'Desistiu do projeto'],
+  ['Proposta', 'O contrato foi formalizado e o primeiro pagamento, confirmado', '9 dias', 'Escolheu um concorrente']];
+const CQ = ['Só avança quando', 'Prazo máximo', 'Perda mais comum'], quadro = ler('gc-gestor-quadro');
+$('etapas').innerHTML = ETAPAS.map((et, i) => `<div class="caixa"><h3>${et[0]}</h3>${CQ.map((c, j) =>
+  `<label class="rotulo" for="q-${i}-${j}">${c}</label><textarea id="q-${i}-${j}" rows="${j ? 1 : 2}"></textarea>`).join('')}</div>`).join('');
+document.querySelectorAll('#etapas textarea').forEach(el => {
+  const [, i, j] = el.id.split('-');
+  el.value = quadro[el.id] ?? ETAPAS[i][+j + 1];
+  el.addEventListener('input', () => { quadro[el.id] = el.value; salvar('gc-gestor-quadro', quadro); });
+});
+const txtQuadro = () => 'Quadro do funil\n\n' + ETAPAS.map((et, i) => `${et[0]}\n` + CQ.map((c, j) => `${c}: ${$(`q-${i}-${j}`).value}`).join('\n')).join('\n\n');
 
 // Pautas
 const PAUTAS = {
@@ -98,7 +148,9 @@ Propostas apresentadas:
 Cotas vendidas e crédito:
 Imóveis captados que aceitam carta:
 Encontros entre carta e imóvel:
+Clientes que passaram do prazo da etapa e o que foi decidido:
 Passagem que mais travou:
+O que podemos melhorar um pouco:
 O que vamos treinar na semana que vem, quem conduz e quando:`],
   mes: ['Revisão com a direção (1 hora por mês)', `1. Os sete números do mês, comparados com o mês anterior (10 min)
 2. Resultado por origem: base, imóveis, campanha, construtora e indicação (15 min)
@@ -114,7 +166,7 @@ Colega confirmou que assumiu? (sim ou não)`]
 $('pautas').innerHTML = Object.entries(PAUTAS).map(([k, p]) => `<div class="caixa"><h3>${p[0]}</h3><p class="pauta">${p[1]}</p><button class="abrir-material sec" type="button" data-copia="${k}">Copiar</button></div>`).join('');
 
 // Plano
-const MESES = [['Mês 1: organizar a casa', 'Todo lead ativo tem origem, responsável e próxima atividade.'], ['Mês 2: ligar carta e imóvel', 'Quatro mesas de encontros feitas e o painel com números reais.'], ['Mês 3: abrir a porta de fora', 'Uma campanha ou construtora testada, com decisão de continuar ou parar.']];
+const MESES = [['Mês 1: organizar a casa', 'Todo lead ativo tem origem, responsável e próxima atividade, e nenhum passou do prazo sem decisão.'], ['Mês 2: ligar carta e imóvel', 'Quatro mesas de encontros feitas e o painel com números reais.'], ['Mês 3: abrir a porta de fora', 'Uma campanha ou construtora testada, com decisão de continuar ou parar.']];
 const CAMPOS = [['faz', 'O que vamos fazer'], ['quem', 'Quem é responsável'], ['num', 'Número que vou acompanhar']], plano = ler('gc-gestor-plano');
 $('meses').innerHTML = MESES.map((m, i) => `<div class="caixa"><h3>${m[0]}</h3><p>Pronto quando: ${m[1]}</p>${CAMPOS.map(c =>
   `<label class="rotulo" for="pl-${i}-${c[0]}">${c[1]}</label><textarea id="pl-${i}-${c[0]}" rows="2"></textarea>`).join('')}</div>`).join('');
@@ -135,7 +187,7 @@ document.querySelectorAll('[data-copia]').forEach(b => {
   const rot = b.textContent;
   if (b.dataset.copia === 'notas' && !chaves.length) b.hidden = true;
   b.addEventListener('click', async () => {
-    const k = b.dataset.copia, t = k === 'plano' ? txtPlano() : k === 'notas' ? txtNotas : PAUTAS[k].join('\n');
+    const k = b.dataset.copia, t = k === 'plano' ? txtPlano() : k === 'quadro' ? txtQuadro() : k === 'notas' ? txtNotas : PAUTAS[k].join('\n');
     try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado'; } catch { b.textContent = 'Não foi possível copiar'; }
     setTimeout(() => b.textContent = rot, 2000);
   });

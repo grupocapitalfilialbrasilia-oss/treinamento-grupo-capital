@@ -116,6 +116,8 @@ def pagina_indice():
 <section class="kit"><h2>Ferramentas do gestor</h2><div class="lista">
 <a class="aula" href="ferramentas.html#diagnostico"><span><b>Diagnóstico</b><span class="r">Doze perguntas mostram a porta mais fraca</span></span></a>
 <a class="aula" href="ferramentas.html#potencial"><span><b>Calculadora de potencial</b><span class="r">Quantas cotas a base pode gerar</span></span></a>
+<a class="aula" href="ferramentas.html#meta"><span><b>Meta de trás para frente</b><span class="r">Da venda até os contatos de cada dia</span></span></a>
+<a class="aula" href="ferramentas.html#quadro"><span><b>Quadro do funil</b><span class="r">O que confirmar, prazo e perda por etapa</span></span></a>
 <a class="aula" href="ferramentas.html#rituais"><span><b>Pautas prontas</b><span class="r">Mesa de encontros, painel e revisão do mês</span></span></a>
 <a class="aula" href="ferramentas.html#plano"><span><b>Plano de 90 dias</b><span class="r">Um foco por mês, para levar à direção</span></span></a>
 </div></section>

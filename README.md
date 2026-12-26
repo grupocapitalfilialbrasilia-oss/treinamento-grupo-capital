@@ -24,5 +24,5 @@ Capacitação imobiliária para os gestores, 25 dias úteis de 10 minutos: https
 
 - Conteúdo em `ferramentas/aulas_gestores.py`. Páginas em `gestores/aulas/`, áudios da Sarah em `gestores/audio/`.
 - Depois de mudar uma aula: `python3 ferramentas/gerar_gestores.py .` e `python3 ferramentas/narracao.py . --gestores` (só regrava o que mudou).
-- `gestores/ferramentas.html` (diagnóstico, potencial da base, pautas, plano e anotações), `gestor.js` e `gestor.css` são editados à mão.
+- `gestores/ferramentas.html` (diagnóstico, potencial da base, meta de trás para frente, quadro do funil, pautas, plano e anotações), `gestor.js` e `gestor.css` são editados à mão.
 - Progresso, anotações e plano ficam só no navegador de cada gestor.
