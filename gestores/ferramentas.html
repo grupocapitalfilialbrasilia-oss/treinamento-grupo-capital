@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ferramentas do gestor · Grupo Capital DF</title>
+<link rel="stylesheet" href="../assets/aula.css"><link rel="stylesheet" href="gestor.css"></head>
+<body>
+<header class="topo"><div class="in"><a href="index.html">← Gestor do ecossistema</a><span>Ferramentas</span></div></header>
+<main>
+<h1 class="nao-imprime">Ferramentas do gestor</h1>
+<p class="resumo nao-imprime">O que você preencher fica salvo só neste navegador.</p>
+<nav class="atalhos"><a href="#diagnostico">Diagnóstico</a><a href="#potencial">Potencial da base</a><a href="#rituais">Pautas</a><a href="#plano">Plano de 90 dias</a><a href="#caderno">Minhas anotações</a></nav>
+
+<section class="ferr" id="diagnostico"><h2>Diagnóstico das quatro portas</h2>
+<p>Responda pensando nas últimas quatro semanas. Use no dia 5 e de novo no dia 25.</p>
+<div id="perguntas"></div>
+<div class="caixa" id="resultado" aria-live="polite"></div></section>
+
+<section class="ferr" id="potencial"><h2>Calculadora de potencial da base</h2>
+<p>Os percentuais que já aparecem são hipóteses da trilha do corretor, e o fechamento é só um exemplo. Troque pelos números da sua equipe.</p>
+<div class="caixa"><div class="campos">
+<label>Contatos da base<input type="number" inputmode="numeric" min="0" id="p-contatos" value="200"></label>
+<label>Viram conversa (%)<input type="number" inputmode="decimal" min="0" max="100" id="p-conversa" value="20"></label>
+<label>Chegam ao diagnóstico (%)<input type="number" inputmode="decimal" min="0" max="100" id="p-diag" value="50"></label>
+<label>Marcam reunião (%)<input type="number" inputmode="decimal" min="0" max="100" id="p-reuniao" value="50"></label>
+<label>Recebem proposta (%)<input type="number" inputmode="decimal" min="0" max="100" id="p-proposta" value="50"></label>
+<label>Fecham (%)<input type="number" inputmode="decimal" min="0" max="100" id="p-fecha" value="20"></label>
+<label>Crédito médio por cota (R$)<input type="number" inputmode="numeric" min="0" step="1000" id="p-credito" value="200000"></label>
+</div><div class="funil" id="funil" aria-live="polite"></div></div>
+<p class="ajuda">É uma estimativa para planejar esforço, e não uma previsão de venda.</p></section>
+
+<section class="ferr" id="rituais"><h2>Pautas prontas</h2><div id="pautas"></div></section>
+
+<section class="ferr imprime" id="plano"><h2>Meu plano de 90 dias</h2>
+<div class="caixa"><div class="campos"><label>Data de início<input type="date" id="pl-inicio"></label><label>Conversa com a direção<input type="date" id="pl-direcao"></label></div></div>
+<div id="meses"></div>
+<button class="abrir-material nao-imprime" type="button" data-copia="plano">Copiar o plano</button> <button class="abrir-material sec nao-imprime" type="button" id="imprimir">Imprimir</button></section>
+
+<section class="ferr" id="caderno"><h2>Minhas anotações</h2><div id="notas"></div>
+<button class="abrir-material" type="button" data-copia="notas">Copiar as anotações</button></section>
+</main>
+<script src="gestor.js"></script>
+<script>
+const $ = id => document.getElementById(id), { ler, salvar } = Gestor;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// Diagnóstico
+const PORTAS = [
+  ['Base de aluguéis', 'Semana 2', ['Sabemos quais contratos vencem ou reajustam nos próximos 60 dias', 'Falamos com inquilinos e proprietários sobre planos de compra', 'Pedimos indicação depois de um bom atendimento']],
+  ['Imóveis captados', 'Semana 3', ['Cada imóvel tem autorização assinada e matrícula recente', 'Sabemos quais donos aceitam receber por carta de crédito', 'Consórcio e imobiliária cruzam clientes e imóveis toda semana']],
+  ['Campanhas', 'aulas 16 e 17', ['Cada campanha fala com um público só e tem quem atenda', 'O lead novo recebe a primeira tentativa em até cinco minutos', 'Medimos análises marcadas, e não só contatos']],
+  ['Construtoras', 'aulas 18 a 20', ['Temos contato ativo com ao menos uma construtora', 'As condições da parceria estão por escrito', 'Conferimos registro da incorporação e regra da administradora']]];
+const OPC = [['', 'Escolha'], ['0', 'Não'], ['1', 'Às vezes'], ['2', 'Sempre']];
+const diag = ler('gc-gestor-diagnostico');
+$('perguntas').innerHTML = PORTAS.map((p, i) => `<fieldset><legend>${p[0]}</legend>${p[2].map((q, j) =>
+  `<div class="perg"><label for="d-${i}-${j}">${q}</label><select class="campo" id="d-${i}-${j}">${OPC.map(o =>
+    `<option value="${o[0]}"${(diag[i + '-' + j] ?? '') === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></div>`).join('')}</fieldset>`).join('');
+function resultado() {
+  const faltam = 12 - Object.values(diag).filter(v => v !== '').length;
+  if (faltam) { $('resultado').innerHTML = `<b>${faltam === 12 ? 'Responda às 12 perguntas para ver o resultado.' : faltam === 1 ? 'Falta 1 resposta.' : 'Faltam ' + faltam + ' respostas.'}</b>`; return; }
+  const n = PORTAS.map((p, i) => p[2].reduce((s, _, j) => s + +diag[i + '-' + j], 0)), min = Math.min(...n);
+  const fracas = PORTAS.filter((_, i) => n[i] === min);
+  const msg = min === 6 ? 'Todas as portas estão com nota máxima. Confirme com a equipe se ela vê do mesmo jeito.'
+    : fracas.length === 4 ? 'As quatro portas estão empatadas. Comece pela base de aluguéis, que já está dentro de casa.'
+    : `Comece por: ${fracas.map(p => `${p[0]} (${p[1]})`).join(' ou ')}.`;
+  $('resultado').innerHTML = PORTAS.map((p, i) => `<div class="nota-porta ${n[i] === min && min < 6 ? 'fraca' : ''}">${p[0]}<span><i style="width:${n[i] / 6 * 100}%"></i></span><b>${n[i]}/6</b></div>`).join('') +
+    `<p><b>${msg}</b> Total: ${n.reduce((a, b) => a + b)} de 24. Anote a nota com a data de hoje para comparar no dia 25.</p>`;
+}
+$('perguntas').addEventListener('change', ev => { diag[ev.target.id.slice(2)] = ev.target.value; salvar('gc-gestor-diagnostico', diag); resultado(); });
+resultado();
+
+// Potencial
+const CP = ['contatos', 'conversa', 'diag', 'reuniao', 'proposta', 'fecha', 'credito'], pot = ler('gc-gestor-potencial');
+CP.forEach(c => { if (pot[c] !== undefined) $('p-' + c).value = pot[c]; });
+const num = (v, d) => v.toLocaleString('pt-BR', { maximumFractionDigits: d });
+function potencial() {
+  const v = Object.fromEntries(CP.map(c => [c, Math.max(0, parseFloat($('p-' + c).value) || 0)]));
+  let x = v.contatos;
+  const linhas = [['Contatos', x]];
+  for (const [c, r] of [['conversa', 'Conversas'], ['diag', 'Diagnósticos'], ['reuniao', 'Reuniões'], ['proposta', 'Propostas'], ['fecha', 'Cotas vendidas']]) { x *= Math.min(100, v[c]) / 100; linhas.push([r, x]); }
+  $('funil').innerHTML = '<br>' + linhas.map(l => `<div><span>${l[0]}</span><b>${num(l[1], 1)}</b></div>`).join('') +
+    `<div class="total"><span>Crédito vendido</span><b>R$ ${num(x * v.credito, 0)}</b></div>`;
+}
+$('potencial').addEventListener('input', () => { salvar('gc-gestor-potencial', Object.fromEntries(CP.map(c => [c, $('p-' + c).value]))); potencial(); });
+potencial();
+
+// Pautas
+const PAUTAS = {
+  mesa: ['Mesa de encontros (quarta, 20 min)', `1. O que saiu da mesa passada: feito ou não feito (3 min)
+2. Clientes com crédito para usar: região, tipo e valor disponível (5 min)
+3. Imóveis novos e donos que aceitam carta (5 min)
+4. Até cinco encontros entre cliente e imóvel (5 min)
+5. Quem liga, para quem e até quando (2 min)
+Sem encontro nenhum? Definam o que captar: região, tipo e valor mais procurados.`],
+  painel: ['Painel da semana (sexta, 15 min)', `Contatos feitos na base:
+Conversas de verdade:
+Análises marcadas:
+Propostas apresentadas:
+Cotas vendidas e crédito:
+Imóveis captados que aceitam carta:
+Encontros entre carta e imóvel:
+Passagem que mais travou:
+O que vamos treinar na semana que vem, quem conduz e quando:`],
+  mes: ['Revisão com a direção (1 hora por mês)', `1. Os sete números do mês, comparados com o mês anterior (10 min)
+2. Resultado por origem: base, imóveis, campanha, construtora e indicação (15 min)
+3. O que continua, o que para e o que começa (20 min)
+4. Decisões que só a direção toma: verba, parceria, comissão e textos (10 min)
+5. Responsável e data de cada decisão (5 min)`],
+  bastao: ['Passagem de bastão', `Origem:
+Quer:
+Já falamos:
+Próximo passo, com quem e a hora:
+Colega confirmou que assumiu? (sim ou não)`]
+};
+$('pautas').innerHTML = Object.entries(PAUTAS).map(([k, p]) => `<div class="caixa"><h3>${p[0]}</h3><p class="pauta">${p[1]}</p><button class="abrir-material sec" type="button" data-copia="${k}">Copiar</button></div>`).join('');
+
+// Plano
+const MESES = [['Mês 1: organizar a casa', 'Todo lead ativo tem origem, responsável e próxima atividade.'], ['Mês 2: ligar carta e imóvel', 'Quatro mesas de encontros feitas e o painel com números reais.'], ['Mês 3: abrir a porta de fora', 'Uma campanha ou construtora testada, com decisão de continuar ou parar.']];
+const CAMPOS = [['faz', 'O que vamos fazer'], ['quem', 'Quem é responsável'], ['num', 'Número que vou acompanhar']], plano = ler('gc-gestor-plano');
+$('meses').innerHTML = MESES.map((m, i) => `<div class="caixa"><h3>${m[0]}</h3><p>Pronto quando: ${m[1]}</p>${CAMPOS.map(c =>
+  `<label class="rotulo" for="pl-${i}-${c[0]}">${c[1]}</label><textarea id="pl-${i}-${c[0]}" rows="2"></textarea>`).join('')}</div>`).join('');
+document.querySelectorAll('#plano input, #plano textarea').forEach(el => {
+  el.value = plano[el.id] || '';
+  el.addEventListener('input', () => { plano[el.id] = el.value; salvar('gc-gestor-plano', plano); });
+});
+$('imprimir').addEventListener('click', () => print());
+
+// Anotações e cópia
+const notas = ler('gc-gestor-notas'), chaves = Object.keys(notas).sort();
+const txtNotas = chaves.map(k => `Dia ${+k.slice(3)}\n${notas[k]}`).join('\n\n');
+$('notas').innerHTML = chaves.length ? chaves.map(k => `<div class="caixa"><h3>Dia ${+k.slice(3)}</h3><p class="pauta">${esc(notas[k])}</p></div>`).join('') : '<p>As anotações que você escrever no fim de cada aula aparecem aqui.</p>';
+const data = v => v ? v.split('-').reverse().join('/') : 'a definir';
+const txtPlano = () => `Plano de 90 dias\nInício: ${data($('pl-inicio').value)}\nConversa com a direção: ${data($('pl-direcao').value)}\n\n` +
+  MESES.map((m, i) => `${m[0]}\nPronto quando: ${m[1]}\n` + CAMPOS.map(c => `${c[1]}: ${$(`pl-${i}-${c[0]}`).value}`).join('\n')).join('\n\n');
+document.querySelectorAll('[data-copia]').forEach(b => {
+  const rot = b.textContent;
+  if (b.dataset.copia === 'notas' && !chaves.length) b.hidden = true;
+  b.addEventListener('click', async () => {
+    const k = b.dataset.copia, t = k === 'plano' ? txtPlano() : k === 'notas' ? txtNotas : PAUTAS[k].join('\n');
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado'; } catch { b.textContent = 'Não foi possível copiar'; }
+    setTimeout(() => b.textContent = rot, 2000);
+  });
+});
+if (location.hash) { const alvo = document.getElementById(location.hash.slice(1)); if (alvo) alvo.scrollIntoView(); }
+</script>
+</body></html>
