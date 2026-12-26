@@ -17,3 +17,12 @@ Treinamento separado da trilha, com endereço próprio: https://grupocapitalfili
 - Conteúdo em `ferramentas/aulas_metodo_qr.py` (9 aulas, a partir do estudo da Universidade QR). Páginas em `metodo-qr/`, áudios da Sarah em `metodo-qr/audio/`.
 - Depois de mudar uma aula: `python3 ferramentas/gerar_metodo_qr.py .` e `python3 ferramentas/narracao.py . --qr` (só regrava o que mudou).
 - O progresso fica no mesmo navegador, com ids próprios (`qr-...`), sem misturar com a trilha.
+
+## Gestor do ecossistema (capacitação dos gestores, à parte)
+
+Capacitação imobiliária para os gestores, 25 dias úteis de 10 minutos: https://grupocapitalfilialbrasilia-oss.github.io/treinamento-grupo-capital/gestores/
+
+- Conteúdo em `ferramentas/aulas_gestores.py`. Páginas em `gestores/aulas/`, áudios da Sarah em `gestores/audio/`.
+- Depois de mudar uma aula: `python3 ferramentas/gerar_gestores.py .` e `python3 ferramentas/narracao.py . --gestores` (só regrava o que mudou).
+- `gestores/ferramentas.html` (diagnóstico, potencial da base, meta de trás para frente, quadro do funil, pautas, plano e anotações), `gestor.js` e `gestor.css` são editados à mão.
+- Progresso, anotações e plano ficam só no navegador de cada gestor.

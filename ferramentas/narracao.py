@@ -3,7 +3,8 @@
 Dois usos:
   - marcar_segmentos(html): chamado pelo gerar_trilha.py. Marca com data-seg cada trecho
     que a Sarah lê, para o player destacar o trecho na tela durante o áudio.
-  - python3 ferramentas/narracao.py <repo> [--qr] [id ...]: com --qr, grava o treinamento Método QR (metodo-qr/). Sem ele, grava os MP3 em audio/sarah/<id>.mp3
+  - python3 ferramentas/narracao.py <repo> [--qr | --gestores] [id ...]: com --qr, grava o treinamento Método QR
+    (metodo-qr/); com --gestores, a capacitação dos gestores (gestores/). Sem opção, grava os MP3 em audio/sarah/<id>.mp3
     e os tempos de cada trecho em audio/sarah/<id>.json. Só regrava a aula cujo texto mudou.
     Precisa de: pip install num2words beautifulsoup4 numpy, ffmpeg e o que voz_sarah.py pede.
 Voz: ver voz_sarah.py (português do Brasil). Respiração, pausas e trilha sonora: ver trilha_sonora.py.
@@ -89,6 +90,7 @@ SIGLAS = {
     "PJ": "pê jota", "PF": "pê efe", "DF": "dê efe", "TR": "tê érre", "SFH": "ésse efe agá", "ITBI": "i tê bê i",
     "CET": "cê é tê", "BANT": "Bant", "RH": "érre agá", "WhatsApp": "uatsápi", "Kuota": "Cuota", "Drive": "Dráive",
     "online": "onláine", "role-play": "rôul plei", "Coach Selling": "côuch séling", "lead": "líde", "leads": "lídis",
+    "LGPD": "éle gê pê dê", "raio-X": "raio xis",
     "follow-up": "follou âp", "Face to Face Selling": "feice tu feice séling",
 }
 
@@ -199,7 +201,12 @@ def falar(txt):
 
 
 # ---------- gravação ----------
-def _abertura(n, titulo, primeira, qr=False):
+def _abertura(n, titulo, primeira, qr=False, gestores=False):
+    if gestores:
+        if primeira:
+            return (f"Olá! Eu sou a Sarah, do Grupo Capital dê efe. Vou te acompanhar na capacitação dos gestores, "
+                    f"dez minutos por dia. Dia {_n2w(n)}: {falar(titulo)}")
+        return f"Oi, aqui é a Sarah. Dia {_n2w(n)}: {falar(titulo)}"
     if qr:
         if primeira:
             return (f"Olá! Eu sou a Sarah, do Grupo Capital dê efe. Vou te acompanhar no treinamento do Método quê érre no consórcio, "
@@ -213,7 +220,11 @@ def _abertura(n, titulo, primeira, qr=False):
     return f"Oi, aqui é a Sarah, do Grupo Capital dê efe. Esta é a aula {_n2w(n)}: {falar(titulo)}"
 
 
-def _encerramento(n, total, qr=False):
+def _encerramento(n, total, qr=False, gestores=False):
+    if gestores:
+        if n == total:
+            return "Você concluiu a capacitação. Parabéns! Agora leve o seu plano para a direção. Aqui é a Sarah, do Grupo Capital dê efe. Bom trabalho!"
+        return "Escreva a sua anotação e marque o dia como concluído. Até a próxima!"
     if qr:
         if n == total:
             return ("Você chegou ao fim do treinamento do Método quê érre. Parabéns! Marque concluí esta aula e combine com o seu gestor "
@@ -243,7 +254,7 @@ def _frases(txt):
     return out
 
 
-def gravar(repo, ids=None, qr=False):
+def gravar(repo, ids=None, qr=False, gestores=False):
     import numpy as np
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from aulas_1 import AULAS_1
@@ -259,6 +270,10 @@ def gravar(repo, ids=None, qr=False):
         from aulas_metodo_qr import AULAS_QR
         aulas, total = AULAS_QR, len(AULAS_QR)
         pasta_html, destino = os.path.join(repo, "metodo-qr", "aulas"), os.path.join(repo, "metodo-qr", "audio")
+    if gestores:  # capacitação dos gestores: gestores/
+        from aulas_gestores import AULAS_GESTORES
+        aulas, total = AULAS_GESTORES, len(AULAS_GESTORES)
+        pasta_html, destino = os.path.join(repo, "gestores", "aulas"), os.path.join(repo, "gestores", "audio")
     voz = "sarah-br"
     vel = float(os.environ.get("SARAH_VELOCIDADE", str(VELOCIDADE)))
     tts = musica = None
@@ -281,9 +296,9 @@ def gravar(repo, ids=None, qr=False):
         with open(os.path.join(pasta_html, a["slug"] + ".html"), encoding="utf-8") as f:
             soup = BeautifulSoup(f.read(), "html.parser")
         els = {int(el["data-seg"]): el for el in soup.select("#conteudo [data-seg]")}
-        falas = [("abertura", _abertura(n, a["titulo"], n == 1, qr))]
+        falas = [("abertura", _abertura(n, a["titulo"], n == 1, qr, gestores))]
         falas += [(s, falar(re.sub(r"\s+", " ", _texto(el)))) for s, el in els.items()]
-        falas.append(("fim", _encerramento(n, total, qr)))
+        falas.append(("fim", _encerramento(n, total, qr, gestores)))
         hash_ = hashlib.sha1(json.dumps([VERSAO, voz, vel, falas], ensure_ascii=False).encode()).hexdigest()
         jpath = os.path.join(destino, a["id"] + ".json")
         mpath = os.path.join(destino, a["id"] + ".mp3")
@@ -326,5 +341,5 @@ def gravar(repo, ids=None, qr=False):
 
 
 if __name__ == "__main__":
-    args = [x for x in sys.argv[1:] if x != "--qr"]
-    gravar(args[0] if args else ".", set(args[1:]) or None, qr="--qr" in sys.argv)
+    args = [x for x in sys.argv[1:] if x not in ("--qr", "--gestores")]
+    gravar(args[0] if args else ".", set(args[1:]) or None, qr="--qr" in sys.argv, gestores="--gestores" in sys.argv)
