@@ -53,3 +53,28 @@ details[open] summary { margin-bottom:8px; }
 .conecta { font-size:15px; }
 .conecta li { margin:4px 0; }
 @media print { .player, .topo, .navegacao { display:none; } }
+
+/* Planilha para praticar (aula Plano Investidor) */
+.planilha { background:#fff; border:1px solid var(--borda); border-radius:14px; padding:16px; margin:14px 0; scroll-margin-top:110px; }
+.planilha .folhas { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap:0 16px; align-items:start; }
+.planilha table { margin:0 0 14px; border-radius:0; font-size:14px; font-variant-numeric:tabular-nums; }
+.planilha th, .planilha td { border:1px solid var(--borda); padding:6px 8px; vertical-align:middle; }
+.planilha td:not(:first-child):not(.rotulo) { text-align:right; }
+.planilha .cel { width:46px; background:var(--fundo); color:var(--suave); font-size:13px; text-align:center; }
+.planilha .cel-mini { display:block; font-size:12px; color:var(--suave); }
+.planilha td.amarela { background:#fff3b0; padding:0; width:42%; }
+.planilha td.amarela input { width:100%; min-height:44px; border:0; background:none; text-align:right; font:inherit; font-size:16px; color:inherit; padding:4px 8px; }
+.planilha td.amarela input:focus-visible { outline:3px solid var(--azul); outline-offset:-3px; }
+.planilha td.amarela input[aria-invalid=true] { outline:3px solid #c0392b; outline-offset:-3px; }
+.pratica { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin:12px 0; }
+.pratica label { font-size:14px; flex:1 1 220px; }
+.pratica input { display:block; width:100%; min-height:44px; margin-top:4px; font:inherit; font-size:16px; border:1px solid var(--borda); border-radius:9px; padding:0 10px; }
+.pratica button { font:inherit; min-height:44px; border-radius:9px; border:1px solid var(--azul); background:#fff; color:var(--azul); font-weight:600; padding:0 14px; cursor:pointer; }
+.pratica button.principal { background:var(--azul); color:#fff; }
+.planilha [data-saida] { white-space:nowrap; }
+@media (max-width:480px) {
+  .planilha { padding:10px; }
+  .planilha table { font-size:12.5px; }
+  .planilha th, .planilha td { padding:6px 5px; }
+  .planilha .cel { width:36px; }
+}

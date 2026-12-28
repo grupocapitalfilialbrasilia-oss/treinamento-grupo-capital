@@ -108,19 +108,60 @@
 <tr data-seg="85"><td>“E se eu parar de pagar?”</td><td>“O imóvel é a garantia da dívida, e o atraso pode levar à perda dele. A parcela cabe sem contar com o aluguel?”</td></tr></table></section>
 <section class="bloco"><h2 data-seg="86">A ressalva que vai junto com a planilha</h2>
 <p class="fala" data-seg="87">“Os resultados são simulações, não garantia de retorno. Não incluem impostos, vacância nem despesas, e podem variar com a administradora, o crédito aprovado e o mercado.”</p></section>
-<section class="bloco"><h2 data-seg="88">Exercício: cliente com R$ 600 mil</h2>
-<p data-seg="89">É um caso fictício. A proposta é uma carta de R$ 600 mil, com entrada de 50% e 148 parcelas de R$ 2.837,99. Mantenha as taxas da planilha e responda antes de abrir cada resposta.</p>
-<details><summary data-seg="90">Quais células você alterou?</summary><p>B2 = 600.000 e B11 = 2.837,99.</p></details>
-<details><summary data-seg="91">Quanto sobra do aluguel no primeiro mês?</summary><p>R$ 42,01, na célula D61. Se apareceu −R$ 1.849,98, você esqueceu de trocar a parcela. O cenário 2C ainda mostraria R$ 2,82 milhões, como se estivesse tudo certo.</p></details>
-<details><summary data-seg="92">Qual é o patrimônio projetado em cada cenário?</summary><p>Cenário 1: R$ 2,07 milhões. Cenário 2: R$ 2,22 milhões. Cenário 2B: R$ 2,53 milhões. Cenário 2C: R$ 3,16 milhões. Cenário 3: R$ 1,90 milhão.</p></details>
-<details><summary data-seg="93">Com 4,29% em F14 e F15, quanto vale o cenário 2C?</summary><p>R$ 2,04 milhões.</p></details>
-<details><summary data-seg="94">Que reserva você sugeriria antes de ele fechar?</summary><p>Como ponto de partida, três parcelas: R$ 8.513,97 por imóvel. Ajuste ao perfil do cliente e lembre do condomínio e do IPTU.</p></details></section>
-<section class="bloco"><h2 data-seg="95">Antes de enviar ao cliente</h2>
-<ul><li data-seg="96">Capital, prazo e parcela batem com a proposta.</li>
-<li data-seg="97">A sobra do primeiro mês é positiva, ou a falta foi explicada.</li>
-<li data-seg="98">O teste a 4,29% foi mostrado.</li>
-<li data-seg="99">É uma cópia com o nome do cliente, e a ressalva está na mensagem.</li></ul>
-<p data-seg="100">Uma boa apresentação termina com o cliente sabendo o que pode ganhar, o que pode dar errado e qual é o próximo passo.</p></section>
+<section class="bloco"><h2 data-seg="88">Pratique na planilha</h2>
+<p data-seg="89">Esta é uma réplica da planilha, com os mesmos dados e as mesmas contas. Digite só nas células amarelas. O resto se recalcula na hora, e nada do que você fizer aqui altera a planilha original.</p>
+<div class="planilha" data-nao-ler="" id="planilha-pi">
+<div class="folhas"><table>
+<tr><td class="cel">B2</td><td class="rotulo">Capital do cliente</td><td class="amarela"><input aria-label="B2: Capital do cliente" autocomplete="off" data-campo="B2" inputmode="decimal"/></td></tr>
+<tr><td class="cel">B7</td><td class="rotulo">Carta de crédito</td><td data-saida="B7"></td></tr>
+<tr><td class="cel">B8</td><td class="rotulo">Entrada (50%)</td><td data-saida="B8"></td></tr>
+<tr><td class="cel">B9</td><td class="rotulo">Crédito líquido</td><td data-saida="B9"></td></tr>
+<tr><td class="cel">B10</td><td class="rotulo">Prazo restante (meses)</td><td class="amarela"><input aria-label="B10: Prazo restante (meses)" autocomplete="off" data-campo="B10" inputmode="decimal"/></td></tr>
+<tr><td class="cel">B11</td><td class="rotulo">Parcela inicial</td><td class="amarela"><input aria-label="B11: Parcela inicial" autocomplete="off" data-campo="B11" inputmode="decimal"/></td></tr>
+<tr><td class="cel">B12</td><td class="rotulo">Saldo a pagar, sem reajuste</td><td data-saida="B12"></td></tr>
+<tr><td class="cel">B13</td><td class="rotulo">Aluguel inicial</td><td data-saida="B13"></td></tr>
+<tr><td class="cel">B14</td><td class="rotulo">Reajuste anual do saldo</td><td class="amarela"><input aria-label="B14: Reajuste anual do saldo" autocomplete="off" data-campo="B14" inputmode="decimal"/></td></tr>
+</table><table>
+<tr><td class="cel">F12</td><td class="rotulo">Selic anual</td><td class="amarela"><input aria-label="F12: Selic anual" autocomplete="off" data-campo="F12" inputmode="decimal"/></td></tr>
+<tr><td class="cel">F13</td><td class="rotulo">Aluguel ao mês</td><td class="amarela"><input aria-label="F13: Aluguel ao mês" autocomplete="off" data-campo="F13" inputmode="decimal"/></td></tr>
+<tr><td class="cel">F14</td><td class="rotulo">Reajuste anual do aluguel</td><td class="amarela"><input aria-label="F14: Reajuste anual do aluguel" autocomplete="off" data-campo="F14" inputmode="decimal"/></td></tr>
+<tr><td class="cel">F15</td><td class="rotulo">Valorização anual do imóvel</td><td class="amarela"><input aria-label="F15: Valorização anual do imóvel" autocomplete="off" data-campo="F15" inputmode="decimal"/></td></tr>
+<tr><td class="cel">B23</td><td class="rotulo">Imóvel no fim do prazo</td><td data-saida="B23"></td></tr>
+<tr><td class="cel">B46</td><td class="rotulo">Total das parcelas, com reajuste</td><td data-saida="B46"></td></tr>
+<tr><td class="cel">D61</td><td class="rotulo">Aluguel menos parcela, 1º mês</td><td data-saida="D61"></td></tr>
+</table></div>
+<div class="regra" id="pi-aviso" role="status"></div>
+<table><tr><th>Resumo comparativo</th><th>Patrimônio final</th><th>Renda bruta mensal</th></tr>
+<tr><td class="rotulo"><b>1 · Compra à vista</b></td><td><span class="cel-mini">B303</span><span data-saida="B303"></span></td><td><span class="cel-mini">B304</span><span data-saida="B304"></span></td></tr>
+<tr><td class="rotulo"><b>2 · Imóvel e aplicação</b></td><td><span class="cel-mini">C303</span><span data-saida="C303"></span></td><td><span class="cel-mini">C304</span><span data-saida="C304"></span></td></tr>
+<tr><td class="rotulo"><b>2B · Reinvestindo</b></td><td><span class="cel-mini">D303</span><span data-saida="D303"></span></td><td><span class="cel-mini">D304</span><span data-saida="D304"></span></td></tr>
+<tr><td class="rotulo"><b>2C · Dois imóveis</b></td><td><span class="cel-mini">E303</span><span data-saida="E303"></span></td><td><span class="cel-mini">E304</span><span data-saida="E304"></span></td></tr>
+<tr><td class="rotulo"><b>3 · Tudo na Selic</b></td><td><span class="cel-mini">F303</span><span data-saida="F303"></span></td><td><span class="cel-mini">F304</span><span data-saida="F304"></span></td></tr>
+</table>
+<div class="pratica"><button id="pi-teste" type="button">Testar com 4,29%</button><button id="pi-restaurar" type="button">Restaurar valores</button></div>
+<p style="font-size:14px;margin-bottom:0">Valores projetados e brutos, sem impostos, vacância nem despesas.</p>
+</div>
+<p data-seg="90">Faça três testes. Mude só o capital e veja o aviso sobre a parcela. Depois restaure os valores e aperte o botão Testar com 4,29%. Por último, baixe o aluguel e observe a célula D61.</p></section>
+<section class="bloco"><h2 data-seg="91">Exercício: cliente com R$ 600 mil</h2>
+<p data-seg="92">É um caso fictício. A proposta é uma carta de R$ 600 mil, com entrada de 50% e 148 parcelas de R$ 2.837,99. Mantenha as taxas da planilha e responda antes de abrir cada resposta.</p>
+<p data-seg="93">Preencha a planilha acima com os dados dele, escreva os dois resultados e aperte Conferir.</p>
+<div class="caixa" data-nao-ler=""><div class="pratica">
+<label>Sobra do primeiro mês (D61)<input autocomplete="off" id="pi-r1" inputmode="decimal" placeholder="Ex.: 100,00"/></label>
+<label>Patrimônio do cenário 2C (E303)<input autocomplete="off" id="pi-r2" inputmode="decimal" placeholder="Ex.: 1.000.000,00"/></label>
+<button class="principal" id="pi-conferir" type="button">Conferir</button><button id="pi-preencher" type="button">Preencher para mim</button></div>
+<p id="pi-resposta" role="status" style="margin-bottom:0"></p></div>
+<details><summary data-seg="94">Quais células você alterou?</summary><p>B2 = 600.000 e B11 = 2.837,99.</p></details>
+<details><summary data-seg="95">Quanto sobra do aluguel no primeiro mês?</summary><p>R$ 42,01, na célula D61. Se apareceu −R$ 1.849,98, você esqueceu de trocar a parcela. O cenário 2C ainda mostraria R$ 2,82 milhões, como se estivesse tudo certo.</p></details>
+<details><summary data-seg="96">Qual é o patrimônio projetado em cada cenário?</summary><p>Cenário 1: R$ 2,07 milhões. Cenário 2: R$ 2,22 milhões. Cenário 2B: R$ 2,53 milhões. Cenário 2C: R$ 3,16 milhões. Cenário 3: R$ 1,90 milhão.</p></details>
+<details><summary data-seg="97">Com 4,29% em F14 e F15, quanto vale o cenário 2C?</summary><p>R$ 2,04 milhões.</p></details>
+<details><summary data-seg="98">Que reserva você sugeriria antes de ele fechar?</summary><p>Como ponto de partida, três parcelas: R$ 8.513,97 por imóvel. Ajuste ao perfil do cliente e lembre do condomínio e do IPTU.</p></details></section>
+<section class="bloco"><h2 data-seg="99">Antes de enviar ao cliente</h2>
+<ul><li data-seg="100">Capital, prazo e parcela batem com a proposta.</li>
+<li data-seg="101">A sobra do primeiro mês é positiva, ou a falta foi explicada.</li>
+<li data-seg="102">O teste a 4,29% foi mostrado.</li>
+<li data-seg="103">É uma cópia com o nome do cliente, e a ressalva está na mensagem.</li></ul>
+<p data-seg="104">Uma boa apresentação termina com o cliente sabendo o que pode ganhar, o que pode dar errado e qual é o próximo passo.</p></section>
+<script defer="" src="../assets/plano-investidor.js"></script>
 </article>
 <div class="caixa" data-nao-ler=""><label class="conclusao"><input id="concluida" type="checkbox"/> Concluí esta aula</label></div>
 <nav class="navegacao" data-nao-ler=""><a href="../index.html"><small>←</small>Trilha de treinamento</a><a class="prox" href="13-rotina-funil-e-kuota.html"><small>Para revisar →</small>Rotina, funil e Kuota</a></nav>

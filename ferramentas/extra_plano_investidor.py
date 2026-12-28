@@ -109,8 +109,49 @@ PLANO_INVESTIDOR = dict(
 <section class="bloco"><h2>A ressalva que vai junto com a planilha</h2>
 <p class="fala">“Os resultados são simulações, não garantia de retorno. Não incluem impostos, vacância nem despesas, e podem variar com a administradora, o crédito aprovado e o mercado.”</p></section>
 
+<section class="bloco"><h2>Pratique na planilha</h2>
+<p>Esta é uma réplica da planilha, com os mesmos dados e as mesmas contas. Digite só nas células amarelas. O resto se recalcula na hora, e nada do que você fizer aqui altera a planilha original.</p>
+<div class="planilha" id="planilha-pi" data-nao-ler>
+<div class="folhas"><table>
+<tr><td class="cel">B2</td><td class="rotulo">Capital do cliente</td><td class="amarela"><input data-campo="B2" aria-label="B2: Capital do cliente" inputmode="decimal" autocomplete="off"></td></tr>
+<tr><td class="cel">B7</td><td class="rotulo">Carta de crédito</td><td data-saida="B7"></td></tr>
+<tr><td class="cel">B8</td><td class="rotulo">Entrada (50%)</td><td data-saida="B8"></td></tr>
+<tr><td class="cel">B9</td><td class="rotulo">Crédito líquido</td><td data-saida="B9"></td></tr>
+<tr><td class="cel">B10</td><td class="rotulo">Prazo restante (meses)</td><td class="amarela"><input data-campo="B10" aria-label="B10: Prazo restante (meses)" inputmode="decimal" autocomplete="off"></td></tr>
+<tr><td class="cel">B11</td><td class="rotulo">Parcela inicial</td><td class="amarela"><input data-campo="B11" aria-label="B11: Parcela inicial" inputmode="decimal" autocomplete="off"></td></tr>
+<tr><td class="cel">B12</td><td class="rotulo">Saldo a pagar, sem reajuste</td><td data-saida="B12"></td></tr>
+<tr><td class="cel">B13</td><td class="rotulo">Aluguel inicial</td><td data-saida="B13"></td></tr>
+<tr><td class="cel">B14</td><td class="rotulo">Reajuste anual do saldo</td><td class="amarela"><input data-campo="B14" aria-label="B14: Reajuste anual do saldo" inputmode="decimal" autocomplete="off"></td></tr>
+</table><table>
+<tr><td class="cel">F12</td><td class="rotulo">Selic anual</td><td class="amarela"><input data-campo="F12" aria-label="F12: Selic anual" inputmode="decimal" autocomplete="off"></td></tr>
+<tr><td class="cel">F13</td><td class="rotulo">Aluguel ao mês</td><td class="amarela"><input data-campo="F13" aria-label="F13: Aluguel ao mês" inputmode="decimal" autocomplete="off"></td></tr>
+<tr><td class="cel">F14</td><td class="rotulo">Reajuste anual do aluguel</td><td class="amarela"><input data-campo="F14" aria-label="F14: Reajuste anual do aluguel" inputmode="decimal" autocomplete="off"></td></tr>
+<tr><td class="cel">F15</td><td class="rotulo">Valorização anual do imóvel</td><td class="amarela"><input data-campo="F15" aria-label="F15: Valorização anual do imóvel" inputmode="decimal" autocomplete="off"></td></tr>
+<tr><td class="cel">B23</td><td class="rotulo">Imóvel no fim do prazo</td><td data-saida="B23"></td></tr>
+<tr><td class="cel">B46</td><td class="rotulo">Total das parcelas, com reajuste</td><td data-saida="B46"></td></tr>
+<tr><td class="cel">D61</td><td class="rotulo">Aluguel menos parcela, 1º mês</td><td data-saida="D61"></td></tr>
+</table></div>
+<div id="pi-aviso" class="regra" role="status"></div>
+<table><tr><th>Resumo comparativo</th><th>Patrimônio final</th><th>Renda bruta mensal</th></tr>
+<tr><td class="rotulo"><b>1 · Compra à vista</b></td><td><span class="cel-mini">B303</span><span data-saida="B303"></span></td><td><span class="cel-mini">B304</span><span data-saida="B304"></span></td></tr>
+<tr><td class="rotulo"><b>2 · Imóvel e aplicação</b></td><td><span class="cel-mini">C303</span><span data-saida="C303"></span></td><td><span class="cel-mini">C304</span><span data-saida="C304"></span></td></tr>
+<tr><td class="rotulo"><b>2B · Reinvestindo</b></td><td><span class="cel-mini">D303</span><span data-saida="D303"></span></td><td><span class="cel-mini">D304</span><span data-saida="D304"></span></td></tr>
+<tr><td class="rotulo"><b>2C · Dois imóveis</b></td><td><span class="cel-mini">E303</span><span data-saida="E303"></span></td><td><span class="cel-mini">E304</span><span data-saida="E304"></span></td></tr>
+<tr><td class="rotulo"><b>3 · Tudo na Selic</b></td><td><span class="cel-mini">F303</span><span data-saida="F303"></span></td><td><span class="cel-mini">F304</span><span data-saida="F304"></span></td></tr>
+</table>
+<div class="pratica"><button type="button" id="pi-teste">Testar com 4,29%</button><button type="button" id="pi-restaurar">Restaurar valores</button></div>
+<p style="font-size:14px;margin-bottom:0">Valores projetados e brutos, sem impostos, vacância nem despesas.</p>
+</div>
+<p>Faça três testes. Mude só o capital e veja o aviso sobre a parcela. Depois restaure os valores e aperte o botão Testar com 4,29%. Por último, baixe o aluguel e observe a célula D61.</p></section>
+
 <section class="bloco"><h2>Exercício: cliente com R$ 600 mil</h2>
 <p>É um caso fictício. A proposta é uma carta de R$ 600 mil, com entrada de 50% e 148 parcelas de R$ 2.837,99. Mantenha as taxas da planilha e responda antes de abrir cada resposta.</p>
+<p>Preencha a planilha acima com os dados dele, escreva os dois resultados e aperte Conferir.</p>
+<div class="caixa" data-nao-ler><div class="pratica">
+<label>Sobra do primeiro mês (D61)<input id="pi-r1" inputmode="decimal" autocomplete="off" placeholder="Ex.: 100,00"></label>
+<label>Patrimônio do cenário 2C (E303)<input id="pi-r2" inputmode="decimal" autocomplete="off" placeholder="Ex.: 1.000.000,00"></label>
+<button type="button" class="principal" id="pi-conferir">Conferir</button><button type="button" id="pi-preencher">Preencher para mim</button></div>
+<p id="pi-resposta" role="status" style="margin-bottom:0"></p></div>
 <details><summary>Quais células você alterou?</summary><p>B2 = 600.000 e B11 = 2.837,99.</p></details>
 <details><summary>Quanto sobra do aluguel no primeiro mês?</summary><p>R$ 42,01, na célula D61. Se apareceu −R$ 1.849,98, você esqueceu de trocar a parcela. O cenário 2C ainda mostraria R$ 2,82 milhões, como se estivesse tudo certo.</p></details>
 <details><summary>Qual é o patrimônio projetado em cada cenário?</summary><p>Cenário 1: R$ 2,07 milhões. Cenário 2: R$ 2,22 milhões. Cenário 2B: R$ 2,53 milhões. Cenário 2C: R$ 3,16 milhões. Cenário 3: R$ 1,90 milhão.</p></details>
@@ -123,4 +164,5 @@ PLANO_INVESTIDOR = dict(
 <li>O teste a 4,29% foi mostrado.</li>
 <li>É uma cópia com o nome do cliente, e a ressalva está na mensagem.</li></ul>
 <p>Uma boa apresentação termina com o cliente sabendo o que pode ganhar, o que pode dar errado e qual é o próximo passo.</p></section>
+<script src="../assets/plano-investidor.js" defer></script>
 """)
