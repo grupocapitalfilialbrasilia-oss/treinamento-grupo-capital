@@ -70,3 +70,6 @@ dict(
 <p>O colega é um cliente com cota de R$ 300 mil no Itaú, 30 parcelas pagas, que nunca deu lance e tem R$ 40 mil de FGTS. Faça a ligação do dia 1 e feche com o dia e a hora da ligação do dia 5. O colega avalia: você pediu licença? Descobriu para que ele quer o crédito? Marcou o próximo passo?</p></section>
 """),
 ]
+
+from extra_plano_investidor import PLANO_INVESTIDOR
+EXTRAS.append(PLANO_INVESTIDOR)

@@ -90,6 +90,7 @@ SIGLAS = {
     "PJ": "pê jota", "PF": "pê efe", "DF": "dê efe", "TR": "tê érre", "SFH": "ésse efe agá", "ITBI": "i tê bê i",
     "CET": "cê é tê", "BANT": "Bant", "RH": "érre agá", "WhatsApp": "uatsápi", "Kuota": "Cuota", "Drive": "Dráive",
     "online": "onláine", "role-play": "rôul plei", "Coach Selling": "côuch séling", "lead": "líde", "leads": "lídis",
+    "FipeZAP": "Fípe Zápi", "Selic": "Sélic", "IPTU": "i pê tê u",
     "LGPD": "éle gê pê dê", "raio-X": "raio xis",
     "follow-up": "follou âp", "Face to Face Selling": "feice tu feice séling",
 }
@@ -169,6 +170,8 @@ def falar(txt):
     t = re.sub(r"\[([^\]]+)\]", r"\1", t)
     for k in sorted(SIGLAS, key=len, reverse=True):
         t = re.sub(r"(?<![\wÀ-ú])" + re.escape(k) + r"(?![\wÀ-ú])", SIGLAS[k], t)
+    t = re.sub(r"\b([A-Z])([1-9]\d{0,2})\b", lambda m: LETRAS[m.group(1)] + " " + m.group(2), t)  # célula da planilha: B11
+    t = re.sub(r"\b(\d)([A-C])\b", lambda m: m.group(1) + " " + LETRAS[m.group(2)], t)  # cenário 2B
     t = t.replace("a.m.", "ao mês").replace("a.a.", "ao ano").replace("arts.", "artigos").replace("art.", "artigo")
     t = re.sub(r"\bXº mês\b", "mês xis", t)
     t = re.sub(r"\bnº\s?", "número ", t)
