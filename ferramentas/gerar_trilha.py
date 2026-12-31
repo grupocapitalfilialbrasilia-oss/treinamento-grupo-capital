@@ -6,9 +6,17 @@ sys.path.insert(0, os.path.dirname(__file__))
 from aulas_1 import AULAS_1
 from aulas_2 import AULAS_2
 from extras import EXTRAS
+from complementos import COMPLEMENTOS
+from videos import VIDEOS
 
 REPO = sys.argv[1]
 AULAS = AULAS_1 + AULAS_2
+# Ordem de estudo: cada complemento entra depois da aula em "apos", sem mudar a numeração das aulas.
+SEQUENCIA = []
+for _i, _a in enumerate(AULAS):
+    SEQUENCIA.append((f"Aula {_i + 1}", _a))
+    SEQUENCIA += [(f"Complemento da aula {_i + 1}", c) for c in COMPLEMENTOS if c["apos"] == _a["id"]]
+assert len(SEQUENCIA) == len(AULAS) + len(COMPLEMENTOS), "complemento com 'apos' de aula que não existe"
 ETAPAS = {
     1: ("Boas-vindas", "Semana 1", "Quem somos, cultura, produtos e o seu plano."),
     2: ("Fundamentos do consórcio", "Semana 1", "Como o consórcio funciona e as regras de cada administradora."),
@@ -28,10 +36,25 @@ SIMULADORES = [
 e = html.escape
 
 
-def pagina_aula(i, a):
-    n = i + 1
-    ant = AULAS[i - 1] if i > 0 else None
-    prox = AULAS[i + 1] if i + 1 < len(AULAS) else None
+def rodape_videos(a):
+    """Vídeos do canal usados na Universidade do Consórcio. Fica fora da narração."""
+    lista = VIDEOS.get(a["id"])
+    if not lista:
+        return ""
+    itens = "".join(
+        f'<li><a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">{e(titulo)}</a> <small>({minutos} min)</small>'
+        + (f'<br><small><b>Na nossa trilha:</b> {e(obs)}</small>' if obs else "") + "</li>"
+        for titulo, vid, minutos, obs in lista)
+    return ('<div class="caixa" data-nao-ler><h2>Para assistir: vídeos do nosso canal</h2>'
+            '<p><small>Os mesmos vídeos da Universidade do Consórcio, no YouTube. Se alguma fala for diferente da aula, vale a aula.</small></p>'
+            f'<ul class="conecta">{itens}</ul></div>')
+
+
+def pagina_aula(pos, a):
+    rotulo = SEQUENCIA[pos][0]
+    rot_ant, ant = SEQUENCIA[pos - 1] if pos > 0 else (None, None)
+    rot_prox, prox = SEQUENCIA[pos + 1] if pos + 1 < len(SEQUENCIA) else (None, None)
+    posicao = rotulo if a.get("apos") else f"{rotulo} de {len(AULAS)}"
     etapa_nome = ETAPAS[a["etapa"]][0]
     objetivos = "".join(f"<li>{e(o)}</li>" for o in a["objetivos"])
     audios = ""
@@ -49,18 +72,18 @@ def pagina_aula(i, a):
         itens = "".join(f'<li><a href="../{href}" target="_blank" rel="noopener">{e(rot)}</a></li>' for rot, href in a["fonte"])
         fontes = f'<div class="caixa" data-nao-ler><h2>Material original</h2><ul class="conecta">{itens}</ul></div>'
     nav = '<nav class="navegacao" data-nao-ler>'
-    nav += (f'<a href="{ant["slug"]}.html"><small>← Aula {n-1}</small>{e(ant["titulo"])}</a>' if ant
+    nav += (f'<a href="{ant["slug"]}.html"><small>← {rot_ant}</small>{e(ant["titulo"])}</a>' if ant
             else '<a href="../index.html"><small>←</small>Trilha de treinamento</a>')
-    nav += (f'<a class="prox" href="{prox["slug"]}.html"><small>Aula {n+1} →</small>{e(prox["titulo"])}</a>' if prox
+    nav += (f'<a class="prox" href="{prox["slug"]}.html"><small>{rot_prox} →</small>{e(prox["titulo"])}</a>' if prox
             else '<a class="prox" href="../index.html"><small>Fim da trilha →</small>Voltar à trilha</a>')
     nav += '</nav>'
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Aula {n}: {e(a['titulo'])} · Grupo Capital DF</title>
+<title>{rotulo}: {e(a['titulo'])} · Grupo Capital DF</title>
 <link rel="stylesheet" href="../assets/aula.css"></head>
 <body data-aula="{a['id']}">
-<header class="topo"><div class="in"><a href="../index.html">← Trilha de treinamento</a><span>Aula {n} de {len(AULAS)}</span></div></header>
+<header class="topo"><div class="in"><a href="../index.html">← Trilha de treinamento</a><span>{posicao}</span></div></header>
 <main>
 <div class="player" data-nao-ler>
 <button id="ouvir" class="principal">▶ Ouvir com a Sarah</button>
@@ -80,6 +103,7 @@ def pagina_aula(i, a):
 {a['html']}
 </article>
 {fontes}
+{rodape_videos(a)}
 <div class="caixa" data-nao-ler><label class="conclusao"><input type="checkbox" id="concluida"> Concluí esta aula</label></div>
 {nav}
 </main>
@@ -89,8 +113,8 @@ def pagina_aula(i, a):
 
 
 def pagina_indice():
-    dados = [dict(id=a["id"], n=i + 1, titulo=a["titulo"], resumo=a["resumo"], tempo=a["tempo"],
-                  etapa=a["etapa"], href=f"aulas/{a['slug']}.html") for i, a in enumerate(AULAS)]
+    dados = [dict(id=a["id"], n="+" if a.get("apos") else rotulo.split()[-1], rotulo=rotulo, titulo=a["titulo"], resumo=a["resumo"],
+                  tempo=a["tempo"], etapa=a["etapa"], href=f"aulas/{a['slug']}.html") for rotulo, a in SEQUENCIA]
     etapas = [dict(n=k, nome=v[0], semana=v[1], desc=v[2]) for k, v in ETAPAS.items()]
     simuladores = "".join(
         f'<a class="aula" href="{href}"><span class="n">↗</span><span><b>{e(nome)}</b><span class="r">{e(desc)}</span></span></a>'
@@ -143,7 +167,7 @@ def pagina_indice():
 </section>
 <section class="simuladores"><h2>Simuladores</h2><div class="lista">""" + simuladores + """</div></section>
 <div id="trilha"></div>
-<p class="dica">Seu progresso fica salvo neste navegador. Marque “Concluí esta aula” no fim de cada aula. Leia na ordem: cada aula usa o que veio antes.</p>
+<p class="dica">Seu progresso fica salvo neste navegador. Marque “Concluí esta aula” no fim de cada aula. Leia na ordem: cada aula usa o que veio antes. Os itens com + são complementos da aula anterior.</p>
 </main>
 <script>
 const AULAS = """ + json.dumps(dados, ensure_ascii=False) + """;
@@ -157,7 +181,7 @@ for (const et of ETAPAS) {
   const ok = aulas.every(a => feitos[a.id]);
   const sec = document.createElement('section');
   sec.innerHTML = `<div class="etp ${ok ? 'ok' : ''}"><div class="num">${ok ? '✓' : et.n}</div><div><h2>${esc(et.nome)}</h2><small>${esc(et.semana)} · ${esc(et.desc)}</small></div></div>` +
-    '<div class="lista">' + aulas.map(a => `<a class="aula ${feitos[a.id] ? 'feita' : ''}" href="${a.href}"><span class="n">${feitos[a.id] ? '✓' : a.n}</span><span><b>${esc(a.titulo)}</b><span class="r">${esc(a.resumo)}</span></span><span class="t">${esc(a.tempo)}</span></a>`).join('') + '</div>';
+    '<div class="lista">' + aulas.map(a => `<a class="aula ${feitos[a.id] ? 'feita' : ''}" href="${a.href}"><span class="n">${feitos[a.id] ? '✓' : a.n}</span><span><b>${esc(a.titulo)}</b><span class="r">${a.n === '+' ? esc(a.rotulo) + '. ' : ''}${esc(a.resumo)}</span></span><span class="t">${esc(a.tempo)}</span></a>`).join('') + '</div>';
   trilha.appendChild(sec);
 }
 const n = AULAS.filter(a => feitos[a.id]).length, total = AULAS.length, pct = Math.round(n / total * 100);
@@ -168,9 +192,9 @@ const btn = document.getElementById('continuar');
 let frase;
 if (n === 0) frase = 'Comece pela aula 1. Cerca de duas horas por dia e em quatro semanas você está pronto para atender.';
 else if (n === total) frase = 'Parabéns, você concluiu a trilha! Volte às aulas de cálculo e objeções sempre que precisar.';
-else frase = `${n} de ${total} aulas concluídas. Faltam ${total - n}. Continue de onde parou.`;
+else frase = `${n} de ${total} aulas e complementos concluídos. Faltam ${total - n}. Continue de onde parou.`;
 document.getElementById('frase').textContent = frase;
-if (prox) { btn.href = prox.href; btn.textContent = (n ? 'Continuar: ' : 'Começar: ') + 'Aula ' + prox.n + ' · ' + prox.titulo + ' →'; }
+if (prox) { btn.href = prox.href; btn.textContent = (n ? 'Continuar: ' : 'Começar: ') + prox.rotulo + ' · ' + prox.titulo + ' →'; }
 else { btn.style.display = 'none'; }
 </script>
 </body></html>
@@ -178,7 +202,7 @@ else { btn.style.display = 'none'; }
 
 
 os.makedirs(os.path.join(REPO, "aulas"), exist_ok=True)
-for i, a in enumerate(AULAS):
+for i, (_, a) in enumerate(SEQUENCIA):
     with open(os.path.join(REPO, "aulas", a["slug"] + ".html"), "w", encoding="utf-8") as f:
         f.write(marcar_segmentos(pagina_aula(i, a)))
 
@@ -199,4 +223,4 @@ for a in EXTRAS:
         f.write(marcar_segmentos(pagina_extra(a)))
 with open(os.path.join(REPO, "index.html"), "w", encoding="utf-8") as f:
     f.write(pagina_indice())
-print(len(AULAS), "aulas geradas")
+print(len(AULAS), "aulas e", len(COMPLEMENTOS), "complementos gerados")
