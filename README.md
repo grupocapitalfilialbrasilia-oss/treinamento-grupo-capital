@@ -9,6 +9,8 @@ Site publicado pelo GitHub Pages: https://grupocapitalfilialbrasilia-oss.github.
 - `manual-das-administradoras.html`, `aula-carta-contemplada.html` e `simulador-alavancagem.html` são materiais completos ligados às aulas 3, 7 e 8.
 - `simulador-apresentacao.html` é o simulador para usar com o cliente; abre pela página inicial e pela aula 8.
 - `ferramentas/`: conteúdo das aulas (aulas_1.py, aulas_2.py e aulas_kuota.py, com as aulas 14 e 15) e o gerador. Para mudar uma aula, edite o conteúdo e rode `python3 ferramentas/gerar_trilha.py .`
+- `ferramentas/complementos.py`: os 6 complementos (itens com + na página inicial), que entram logo depois da aula indicada em `apos` sem mudar a numeração das 17 aulas.
+- `ferramentas/videos.py`: vídeos do canal no YouTube (os mesmos da Universidade do Consórcio) que aparecem no rodapé de cada página, fora da narração. A lista do que ficou de fora, e por quê, está no fim do arquivo.
 
 ## Treinamento Método QR (à parte)
 

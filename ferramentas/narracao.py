@@ -91,7 +91,7 @@ SIGLAS = {
     "CET": "cê é tê", "BANT": "Bant", "RH": "érre agá", "WhatsApp": "uatsápi", "Kuota": "Cuota", "Drive": "Dráive",
     "online": "onláine", "role-play": "rôul plei", "Coach Selling": "côuch séling", "lead": "líde", "leads": "lídis",
     "FipeZAP": "Fípe Zápi", "Selic": "Sélic", "IPTU": "i pê tê u",
-    "LGPD": "éle gê pê dê", "raio-X": "raio xis",
+    "LGPD": "éle gê pê dê", "TJDFT": "tê jota dê efe tê", "raio-X": "raio xis",
     "follow-up": "follou âp", "Face to Face Selling": "feice tu feice séling",
 }
 
@@ -204,7 +204,9 @@ def falar(txt):
 
 
 # ---------- gravação ----------
-def _abertura(n, titulo, primeira, qr=False, gestores=False):
+def _abertura(n, titulo, primeira, qr=False, gestores=False, complemento=None):
+    if complemento:
+        return f"Oi, aqui é a Sarah, do Grupo Capital dê efe. Este é um complemento da aula {_n2w(complemento)}: {falar(titulo)}"
     if gestores:
         if primeira:
             return (f"Olá! Eu sou a Sarah, do Grupo Capital dê efe. Vou te acompanhar na capacitação dos gestores, "
@@ -223,7 +225,10 @@ def _abertura(n, titulo, primeira, qr=False, gestores=False):
     return f"Oi, aqui é a Sarah, do Grupo Capital dê efe. Esta é a aula {_n2w(n)}: {falar(titulo)}"
 
 
-def _encerramento(n, total, qr=False, gestores=False):
+def _encerramento(n, total, qr=False, gestores=False, complemento=None):
+    if complemento:
+        return ("Fim do complemento. No rodapé da página você encontra outros materiais. Quando terminar de estudar, marque concluí esta aula. "
+                "Aqui é a Sarah, do Grupo Capital dê efe. Te espero na próxima!")
     if gestores:
         if n == total:
             return "Você concluiu a capacitação. Parabéns! Agora leve o seu plano para a direção. Aqui é a Sarah, do Grupo Capital dê efe. Bom trabalho!"
@@ -263,11 +268,13 @@ def gravar(repo, ids=None, qr=False, gestores=False):
     from aulas_1 import AULAS_1
     from aulas_2 import AULAS_2
     from extras import EXTRAS
+    from complementos import COMPLEMENTOS
     import trilha_sonora as ts
     from voz_sarah import Voz
     aulas = AULAS_1 + AULAS_2
     total = len(aulas)
-    aulas = aulas + EXTRAS
+    numero = {a["id"]: i + 1 for i, a in enumerate(aulas)}  # para dizer de qual aula é o complemento
+    aulas = aulas + EXTRAS + COMPLEMENTOS
     pasta_html, destino = os.path.join(repo, "aulas"), os.path.join(repo, "audio", "sarah")
     if qr:  # treinamento à parte: metodo-qr/
         from aulas_metodo_qr import AULAS_QR
@@ -296,12 +303,13 @@ def gravar(repo, ids=None, qr=False, gestores=False):
         if ids and a["id"] not in ids:
             continue
         n = i + 1 if i < total else None
+        comp = numero[a["apos"]] if a.get("apos") else None
         with open(os.path.join(pasta_html, a["slug"] + ".html"), encoding="utf-8") as f:
             soup = BeautifulSoup(f.read(), "html.parser")
         els = {int(el["data-seg"]): el for el in soup.select("#conteudo [data-seg]")}
-        falas = [("abertura", _abertura(n, a["titulo"], n == 1, qr, gestores))]
+        falas = [("abertura", _abertura(n, a["titulo"], n == 1, qr, gestores, comp))]
         falas += [(s, falar(re.sub(r"\s+", " ", _texto(el)))) for s, el in els.items()]
-        falas.append(("fim", _encerramento(n, total, qr, gestores)))
+        falas.append(("fim", _encerramento(n, total, qr, gestores, comp)))
         hash_ = hashlib.sha1(json.dumps([VERSAO, voz, vel, falas], ensure_ascii=False).encode()).hexdigest()
         jpath = os.path.join(destino, a["id"] + ".json")
         mpath = os.path.join(destino, a["id"] + ".mp3")
